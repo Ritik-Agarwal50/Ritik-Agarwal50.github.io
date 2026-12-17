@@ -2,499 +2,437 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bookshelf &amp; Research Notes — Ritik Agarwal</title>
-  <meta name="description" content="A curated database of research papers, books, cryptographic treatises, and essays with TL;DRs and takeaways by Ritik Agarwal.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{if(localStorage.getItem("ritik-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+  <title>Bookshelf &amp; Reading Notes — Ritik Agarwal</title>
+  <meta name="description" content="A living notebook of papers, books and essays on smart contract security, zero-knowledge proofs and distributed systems. Each note has a TL;DR, personal notes and a link to the original source.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/main.css">
-  <style>
-
-:root {
-  --measure: 680px;
-}
-body {
-  margin: 0;
-  padding: 0;
-  background-color: #fdfdfd;
-  color: #111111;
-  font-family: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif;
-  font-size: 18px;
-  line-height: 1.68;
-  -webkit-font-smoothing: antialiased;
-}
-.container {
-  max-width: var(--measure);
-  margin: 0 auto;
-  padding: 52px 24px 80px 24px;
-}
-.site-header {
-  margin-bottom: 34px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid #e7e7e5;
-}
-.site-title {
-  font-size: 1.55rem;
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-  margin: 0 0 4px 0;
-  color: #111111;
-}
-.site-title a {
-  color: inherit;
-  text-decoration: none;
-}
-.site-subtitle {
-  font-size: 0.95rem;
-  color: #666666;
-  margin: 0 0 14px 0;
-}
-.site-nav {
-  font-size: 0.88rem;
-  margin-top: 12px;
-}
-.site-nav a {
-  color: #222222;
-  text-decoration: none;
-  margin-right: 8px;
-  padding-bottom: 2px;
-}
-.site-nav a:hover, .site-nav a.active {
-  color: #0b57d0;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.site-nav .nav-sep {
-  color: #999999;
-  margin-right: 8px;
-  user-select: none;
-}
-h1 {
-  font-size: 1.5rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: #111111;
-  margin: 32px 0 14px 0;
-}
-h2 {
-  font-size: 1.18rem;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  color: #111111;
-  margin: 38px 0 14px 0;
-  padding-top: 6px;
-}
-p { margin: 0 0 16px 0; }
-a {
-  color: #0b57d0;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-}
-a:hover { color: #083c91; }
-code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.86em;
-  background-color: #f1f1ef;
-  border: 1px solid #e4e4e0;
-  border-radius: 3px;
-  padding: 0.12em 0.35em;
-}
-
-/* Tag & Badge styling */
-.tag {
-  display: inline-block;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.72rem;
-  color: #555555;
-  background: #eaeae7;
-  padding: 1px 7px;
-  border-radius: 3px;
-  margin-right: 5px;
-  margin-bottom: 4px;
-  letter-spacing: -0.01em;
-  font-weight: 500;
-}
-.shelf-badge {
-  display: inline-block;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.72rem;
-  padding: 1px 7px;
-  border-radius: 3px;
-  margin-left: 6px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-}
-.badge-essential {
-  background: #e6f4ea;
-  color: #137333;
-  border: 1px solid #ceead6;
-}
-.badge-must {
-  background: #e8f0fe;
-  color: #1a73e8;
-  border: 1px solid #d2e3fc;
-}
-.badge-seminal {
-  background: #fef7e0;
-  color: #b06000;
-  border: 1px solid #feefc3;
-}
-.badge-practical {
-  background: #f1f3f4;
-  color: #3c4043;
-  border: 1px solid #dadce0;
-}
-
-/* Bookshelf items */
-.bookshelf-list {
-  list-style: none;
-  padding: 0;
-  margin: 20px 0;
-}
-.bookshelf-item {
-  margin-bottom: 28px;
-  padding-bottom: 22px;
-  border-bottom: 1px solid #e7e7e5;
-}
-.bookshelf-item:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
-  margin-bottom: 0;
-}
-.shelf-header {
-  margin-bottom: 6px;
-}
-.shelf-title {
-  font-size: 1.1rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: #111111;
-}
-.shelf-author {
-  font-size: 0.9rem;
-  color: #666666;
-  margin-left: 4px;
-}
-.shelf-tags {
-  margin: 6px 0 10px 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-}
-.shelf-body {
-  font-size: 0.94rem;
-  line-height: 1.6;
-}
-.shelf-field {
-  margin-bottom: 8px;
-}
-.shelf-label {
-  font-family: ui-monospace, monospace;
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: #555555;
-  margin-right: 6px;
-}
-.shelf-tldr {
-  color: #222222;
-}
-.shelf-takeaway {
-  color: #444444;
-  background: #f4f4f2;
-  border-left: 3px solid #b0b0aa;
-  padding: 8px 12px;
-  border-radius: 0 3px 3px 0;
-  margin-top: 8px;
-  font-size: 0.91rem;
-}
-
-.site-footer {
-  margin-top: 52px;
-  padding-top: 22px;
-  border-top: 1px solid #e7e7e5;
-  font-size: 0.84rem;
-  color: #777777;
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.site-footer a { color: #555555; text-decoration: none; }
-.site-footer a:hover { text-decoration: underline; }
-@media (max-width: 640px) {
-  html { font-size: 16.5px; }
-  .container { padding: 32px 18px 56px 18px; }
-  .site-footer { flex-direction: column; gap: 8px; }
-}
-
-  </style>
+  <link rel="canonical" href="https://ritik-agarwal50.github.io/bookshelf.html">
+  <meta name="theme-color" content="#efe9dc">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ritik Agarwal">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Bookshelf &amp; Reading Notes">
+  <meta property="og:description" content="A living notebook of papers, books and essays on smart contract security, zero-knowledge proofs and distributed systems. Each note has a TL;DR, personal notes and a link to the original source.">
+  <meta property="og:url" content="https://ritik-agarwal50.github.io/bookshelf.html">
+  <meta property="og:image" content="https://ritik-agarwal50.github.io/assets/img/og/og-bookshelf.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bookshelf &amp; Reading Notes — Ritik Agarwal">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bookshelf &amp; Reading Notes">
+  <meta name="twitter:description" content="A living notebook of papers, books and essays on smart contract security, zero-knowledge proofs and distributed systems. Each note has a TL;DR, personal notes and a link to the original source.">
+  <meta name="twitter:image" content="https://ritik-agarwal50.github.io/assets/img/og/og-bookshelf.png">
+  <link rel="alternate" type="application/rss+xml" title="Ritik Agarwal — Writing" href="https://ritik-agarwal50.github.io/feed.xml">
 </head>
 <body>
 
-<div class="container">
-
-  <header class="site-header">
-    <div class="site-title"><a href="index.html">Ritik Agarwal</a></div>
-    <div class="site-subtitle">Smart contract security researcher &amp; security engineer</div>
-    <nav class="site-nav">
-      <a href="index.html">Home</a> <span class="nav-sep">·</span> 
-      <a href="portfolio.html">Audits &amp; Findings</a> <span class="nav-sep">·</span> 
-      <a href="blog.html">Writing &amp; Notes</a> <span class="nav-sep">·</span> 
-      <a href="bookshelf.html" class="active">Bookshelf</a> <span class="nav-sep">·</span> 
-      <a href="timeline.html">Timeline</a> <span class="nav-sep">·</span> 
-      <a href="cv.html">CV</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><img class="pixel" src="assets/img/star.svg" alt="">ritik<span class="brand-dot">.</span>a.</a>
+    <nav class="topnav" aria-label="Main">
+      <a href="about.html">about</a>
+      <a href="blog.html">writing</a>
+      <a href="portfolio.html">audits</a>
+      <a href="bookshelf.html" class="active" aria-current="page">bookshelf</a>
+      <a href="timeline.html">timeline</a>
+      <a href="cv.html">cv</a>
     </nav>
-  </header>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="switch to dark mode" aria-pressed="false">
+      <img class="pixel icon-sun" src="assets/img/sun.svg" alt="">
+      <img class="pixel icon-moon" src="assets/img/moon.svg" alt="">
+    </button>
+    <a class="bug-link" href="index.html" aria-label="Back to home" title="back to the notebook">
+      <img class="pixel" src="assets/img/bug.svg" alt="">
+    </a>
+  </div>
+</header>
 
-  <main>
-    <h1>Bookshelf &amp; Research Notes</h1>
-
-    <p>
-      A living database of research papers, foundational books, protocol specifications, and essays I study across smart contract security, EVM execution internals, zero-knowledge proofs, and distributed systems.
-    </p>
-    <p style="font-size: 0.92rem; color: #555555;">
-      Each entry is cataloged with categorized tags, a 1–2 sentence <strong>TL;DR</strong>, and my personal <strong>Two Cents</strong> on why it matters to real-world protocol security and engineering.
-    </p>
-
-    <h2>Research Papers &amp; Protocol Autopsies</h2>
-
-    <ul class="bookshelf-list">
-      <li class="bookshelf-item">
-        <div class="shelf-header">
-          <a href="posts/notional-finance-exploit.html" class="shelf-title">The Notional v3 SafeCast Overflow &amp; Collateral Collapse</a>
-          <span class="shelf-author">— Exploit Post-Mortem (2026)</span>
-          <span class="shelf-badge badge-essential">Essential</span>
-        </div>
-        <div class="shelf-tags">
-          <span class="tag">#defi</span>
-          <span class="tag">#evm-internals</span>
-          <span class="tag">#safecast</span>
-          <span class="tag">#exploit-autopsy</span>
-        </div>
-        <div class="shelf-body">
-          <div class="shelf-field">
-            <span class="shelf-label">TL;DR</span>
-            <span class="shelf-tldr">Demonstrates how an unchecked narrowing cast from <code>int256</code> to <code>uint128</code> inside an exchange-rate conversion function truncated <code>-2^128</code> debt to zero, bypassing free-collateral checks and draining $1.73M.</span>
-          </div>
-          <div class="shelf-takeaway">
-            <span class="shelf-label">Two Cents</span>
-            In Solidity, standard <code>SafeCast</code> libraries do not protect against type truncation if the function narrow-casts the absolute value without first asserting signed two's-complement bounds. Boundary fuzz tests in Foundry should always test asymmetric extrema (<code>type(int128).min</code> and <code>type(uint128).max</code>).
-          </div>
-        </div>
-      </li>
-
-      <li class="bookshelf-item">
-        <div class="shelf-header">
-          <a href="posts/timber-merkle-tree.html" class="shelf-title">Timber: Gas-Efficient Append-Only Merkle Accumulators</a>
-          <span class="shelf-author">— Ethereum Scalability / Merkle Trees (2026)</span>
-          <span class="shelf-badge badge-must">Must-Read</span>
-        </div>
-        <div class="shelf-tags">
-          <span class="tag">#cryptography</span>
-          <span class="tag">#merkle-trees</span>
-          <span class="tag">#data-structures</span>
-          <span class="tag">#evm</span>
-        </div>
-        <div class="shelf-body">
-          <div class="shelf-field">
-            <span class="shelf-label">TL;DR</span>
-            <span class="shelf-tldr">How incremental Merkle trees maintain an append-only cryptographic root on-chain using frontier node caching and precomputed zero-hashes without recalculating the entire tree on each deposit.</span>
-          </div>
-          <div class="shelf-takeaway">
-            <span class="shelf-label">Two Cents</span>
-            Frontier node tracking reduces on-chain storage and execution costs from O(N) to O(log N). Critical foundation for anyone auditing privacy pools, deposit contracts, or ZK rollup sequencers.
-          </div>
-        </div>
-      </li>
-
-      <li class="bookshelf-item">
-        <div class="shelf-header">
-          <a href="https://eprint.iacr.org/2019/953.pdf" target="_blank" rel="noopener" class="shelf-title">PLONK: Permutations over Lagrange-bases for Oecumenical Non-interactive Arguments of Knowledge</a>
-          <span class="shelf-author">— Ariel Gabizon, Zachary J. Williamson, Oana Ciobotaru (2019)</span>
-          <span class="shelf-badge badge-seminal">Seminal</span>
-        </div>
-        <div class="shelf-tags">
-          <span class="tag">#zero-knowledge</span>
-          <span class="tag">#zk-snarks</span>
-          <span class="tag">#polynomial-commitments</span>
-        </div>
-        <div class="shelf-body">
-          <div class="shelf-field">
-            <span class="shelf-label">TL;DR</span>
-            <span class="shelf-tldr">Introduced a universal, updatable Structured Reference String (SRS) for SNARKs using polynomial commitments (KZG) and a permutation check across grand products for circuit gate copy-constraints.</span>
-          </div>
-          <div class="shelf-takeaway">
-            <span class="shelf-label">Two Cents</span>
-            PLONK is the intellectual bedrock of modern ZK-EVMs. The realization that circuit wiring can be expressed as a permutation argument over roots of unity is pure mathematical elegance.
-          </div>
-        </div>
-      </li>
-
-      <li class="bookshelf-item">
-        <div class="shelf-header">
-          <a href="https://arxiv.org/abs/1904.05234" target="_blank" rel="noopener" class="shelf-title">Flash Boys 2.0: Frontrunning, Transaction Reordering, and Consensus Instability in DEXes</a>
-          <span class="shelf-author">— Daian, Goldfeder, Kell, Li, Zhao, Bentov, Breidenbach, Juels (2019)</span>
-          <span class="shelf-badge badge-seminal">Seminal</span>
-        </div>
-        <div class="shelf-tags">
-          <span class="tag">#defi</span>
-          <span class="tag">#mev</span>
-          <span class="tag">#market-design</span>
-          <span class="tag">#consensus</span>
-        </div>
-        <div class="shelf-body">
-          <div class="shelf-field">
-            <span class="shelf-label">TL;DR</span>
-            <span class="shelf-tldr">Formalized Miner/Maximal Extractable Value (MEV) as an inherent game-theoretic phenomenon in public mempools, demonstrating priority gas auctions and sandwich attacks.</span>
-          </div>
-          <div class="shelf-takeaway">
-            <span class="shelf-label">Two Cents</span>
-            Essential reading for smart contract auditors. If an invariant or economic state transition in an AMM or liquidation bot relies on transaction order without slippage protection or TWAP oracles, it will be extracted in production.
-          </div>
-        </div>
-      </li>
-    </ul>
-
-    <h2>Books &amp; Technical Treatises</h2>
-
-    <ul class="bookshelf-list">
-      <li class="bookshelf-item">
-        <div class="shelf-header">
-          <a href="https://people.cs.georgetown.edu/jthaler/proofs-args-zs.pdf" target="_blank" rel="noopener" class="shelf-title">Proofs, Arguments, and Zero-Knowledge</a>
-          <span class="shelf-author">— Justin Thaler, Georgetown University (2022)</span>
-          <span class="shelf-badge badge-essential">Essential</span>
-        </div>
-        <div class="shelf-tags">
-          <span class="tag">#zero-knowledge</span>
-          <span class="tag">#cryptography</span>
-          <span class="tag">#sum-check</span>
-          <span class="tag">#complexity</span>
-        </div>
-        <div class="shelf-body">
-          <div class="shelf-field">
-            <span class="shelf-label">TL;DR</span>
-            <span class="shelf-tldr">A rigorous, unified mathematical treatment of interactive proofs, the sum-check protocol, GKR, multilinear extensions, and modern non-interactive argument systems.</span>
-          </div>
-          <div class="shelf-takeaway">
-            <span class="shelf-label">Two Cents</span>
-            Hands down the single best textbook for understanding how ZK provers actually work beneath the circuit abstraction. Chapter 4 on the sum-check protocol is essential reading.
-          </div>
-        </div>
-      </li>
-
-      <li class="bookshelf-item">
-        <div class="shelf-header">
-          <a href="https://www.oreilly.com/library/view/designing-data-intensive-applications/9781491903063/" target="_blank" rel="noopener" class="shelf-title">Designing Data-Intensive Applications</a>
-          <span class="shelf-author">— Martin Kleppmann (2017)</span>
-          <span class="shelf-badge badge-must">Must-Read</span>
-        </div>
-        <div class="shelf-tags">
-          <span class="tag">#distributed-systems</span>
-          <span class="tag">#consensus</span>
-          <span class="tag">#linearizability</span>
-        </div>
-        <div class="shelf-body">
-          <div class="shelf-field">
-            <span class="shelf-label">TL;DR</span>
-            <span class="shelf-tldr">The definitive guide to the trade-offs of distributed systems: consensus models, replication algorithms, transactions, partition tolerance, and write-ahead logs.</span>
-          </div>
-          <div class="shelf-takeaway">
-            <span class="shelf-label">Two Cents</span>
-            Blockchains are fundamentally distributed, Byzantine-fault-tolerant state machines. Kleppmann's chapters on transactional isolation and linearizability clarify why oracle feeds and cross-chain message relays suffer from consistency lag.
-          </div>
-        </div>
-      </li>
-
-      <li class="bookshelf-item">
-        <div class="shelf-header">
-          <span class="shelf-title">The Art of Software Security Assessment</span>
-          <span class="shelf-author">— Mark Dowd, John McDonald, Justin Schuh (2006)</span>
-          <span class="shelf-badge badge-seminal">Seminal</span>
-        </div>
-        <div class="shelf-tags">
-          <span class="tag">#security-engineering</span>
-          <span class="tag">#vulnerability-research</span>
-          <span class="tag">#code-auditing</span>
-        </div>
-        <div class="shelf-body">
-          <div class="shelf-field">
-            <span class="shelf-label">TL;DR</span>
-            <span class="shelf-tldr">The classic bible of identifying security vulnerabilities through manual source code review: boundary analysis, type conversion errors, memory/state corruption, and trust boundaries.</span>
-          </div>
-          <div class="shelf-takeaway">
-            <span class="shelf-label">Two Cents</span>
-            Even though written for C/C++, the mindset of vulnerability discovery translates directly to smart contract security. Bug-hunting is not about reading code line by line; it is about mapping trust assumptions and violating them.
-          </div>
-        </div>
-      </li>
-    </ul>
-
-    <h2>Essays &amp; Methodologies</h2>
-
-    <ul class="bookshelf-list">
-      <li class="bookshelf-item">
-        <div class="shelf-header">
-          <a href="https://masonjwang.com/" target="_blank" rel="noopener" class="shelf-title">How to Read Research Papers, in 5 Minutes</a>
-          <span class="shelf-author">— Mason Wang (2025)</span>
-          <span class="shelf-badge badge-practical">Practical</span>
-        </div>
-        <div class="shelf-tags">
-          <span class="tag">#research-methodology</span>
-          <span class="tag">#learning</span>
-        </div>
-        <div class="shelf-body">
-          <div class="shelf-field">
-            <span class="shelf-label">TL;DR</span>
-            <span class="shelf-tldr">A rapid 3-pass framework (Intuition &rarr; Empirics &rarr; Details) to extract actionable takeaways from complex technical papers without drowning in mathematical formalism.</span>
-          </div>
-          <div class="shelf-takeaway">
-            <span class="shelf-label">Two Cents</span>
-            Transformed how I read zero-knowledge and cryptography preprints. Build an intuitive mental model of the system's claims first before diving into proof appendices.
-          </div>
-        </div>
-      </li>
-
-      <li class="bookshelf-item">
-        <div class="shelf-header">
-          <a href="posts/circuits-p-vs-np-zk.html" class="shelf-title">The Missing Link: How Circuits Connect P vs. NP to Zero Knowledge</a>
-          <span class="shelf-author">— Ritik Agarwal (2025)</span>
-          <span class="shelf-badge badge-must">Must-Read</span>
-        </div>
-        <div class="shelf-tags">
-          <span class="tag">#zero-knowledge</span>
-          <span class="tag">#complexity-theory</span>
-          <span class="tag">#arithmetization</span>
-        </div>
-        <div class="shelf-body">
-          <div class="shelf-field">
-            <span class="shelf-label">TL;DR</span>
-            <span class="shelf-tldr">Explores why NP problems are defined by efficient verification, how high-level code is flattened into algebraic circuits (R1CS), and why this equivalence enables zero-knowledge proofs.</span>
-          </div>
-          <div class="shelf-takeaway">
-            <span class="shelf-label">Two Cents</span>
-            Bridging theoretical computer science with applied cryptography: once you realize verification is easier than computation, zero knowledge becomes the natural mathematical extension of NP completeness.
-          </div>
-        </div>
-      </li>
-    </ul>
-  </main>
-
-  <footer class="site-footer">
-    <div>&copy; 2026 Ritik Agarwal · Independent Security Researcher</div>
-    <div>
-      <a href="index.html">Home</a> · 
-      <a href="portfolio.html">Audits</a> · 
-      <a href="blog.html">Writing</a> · 
-      <a href="bookshelf.html">Bookshelf</a> · 
-      <a href="timeline.html">Timeline</a> · 
-      <a href="cv.html">CV</a>
+<div class="page narrow">
+  <main id="main-content">
+    <header class="page-head">
+      <div class="page-art">
+        <div class="art-wrap"><img class="pixel" src="assets/img/shelf.svg" alt="Pixel-art bookshelf" width="136" height="136"></div>
+      </div>
+      <div>
+        <div class="kicker">reading log</div>
+        <h1>the <em>bookshelf</em>.</h1>
+        <p class="lede">A living database of papers, books and essays I study across smart contract security, zero-knowledge proofs, AI security and distributed systems.</p>
+        <p class="lede" style="margin-top:8px;color:var(--muted);font-size:12.5px">Every note gets a one-line <strong>tl;dr</strong>, my personal <strong>notes</strong>, and a <strong>read the original</strong> button so you can read the whole thing yourself.</p>
+        <p class="head-meta meta" style="margin-top:12px">7 notes <span class="dot">⋅</span> 4 papers <span class="dot">⋅</span> 3 essays</p>
+      </div>
+    </header>
+    <div class="shelf-toolbar" role="group" aria-label="Filter the bookshelf">
+      <div class="filter-chips">
+        <button class="chip is-active" data-filter="all" type="button">all <span class="chip-count">7</span></button> <button class="chip chip-fav" data-filter="favorite" type="button"><span class="chip-heart">♥</span> favorites <span class="chip-count">2</span></button> <button class="chip" data-filter="cat:ai-ml" type="button">ai &amp; ml <span class="chip-count">2</span></button> <button class="chip" data-filter="cat:ethereum-evm" type="button">ethereum &amp; evm <span class="chip-count">1</span></button> <button class="chip" data-filter="cat:hardware-systems" type="button">hardware &amp; systems <span class="chip-count">1</span></button> <button class="chip" data-filter="cat:life-craft" type="button">life &amp; craft <span class="chip-count">1</span></button> <button class="chip" data-filter="cat:protocols" type="button">protocols &amp; standards <span class="chip-count">1</span></button> <button class="chip" data-filter="cat:research-craft" type="button">research craft <span class="chip-count">1</span></button>
+      </div>
+      <div class="shelf-controls">
+        <label class="shelf-search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+          <input id="shelf-search" type="search" placeholder="search titles, authors, tags, notes…" aria-label="Search the bookshelf" autocomplete="off">
+        </label>
+        <label class="sort-control">
+          <span>sort</span>
+          <select id="shelf-sort" aria-label="Sort notes by time">
+            <option value="newest">time: newest</option>
+            <option value="oldest">time: oldest</option>
+          </select>
+        </label>
+      </div>
     </div>
-  </footer>
-
+    <p class="shelf-status" id="shelf-status" aria-live="polite">showing 7 of 7 notes</p>
+    <div class="shelf-empty" id="shelf-empty">
+      <p>Nothing on this shelf matches that. <button class="tag" id="clear-search" type="button">clear search</button></p>
+    </div>
+    <div class="lib-list" id="lib-list">
+        <div class="lib-row" data-kind="paper" data-category="ai-ml" data-favorite="0" data-time="2026" data-keywords="Is Sanskrit the most token-efficient language? A quantitative study using GPT, Gemini, and SentencePiece Anshul Kumar 2026  ai &amp; ml read the original 2026-12-17 20 min read llm tokenization sanskrit multilingual  Compares tokenizers across 701 parallel Bhagavad Gita verses in Sanskrit, English and Hindi: Sanskrit packs roughly 2× more meaning per token than English or Hindi under SentencePiece, and even current GPT and Gemini tokenizers still fail to capture its compactness — a real token-cost bias for non-English users.">
+          <a class="lib-link" data-note="sanskrit-token-efficiency" href="bookshelf/sanskrit-token-efficiency.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+            <span class="lib-main">
+              <span class="lib-title">Is Sanskrit the most token-efficient language? A quantitative study using GPT, Gemini, and SentencePiece</span>
+              <span class="lib-byline">Anshul Kumar <span class="sep">·</span> <time datetime="2026">2026</time> <span class="sep">·</span> <span class="rt"><svg class="rt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>20 min read</span></span>
+            </span>
+          </a>
+          <div class="lib-pills">
+            <a class="pill c-plum" href="bookshelf.html?c=ai-ml">ai &amp; ml</a> <span class="pill c-amber">reading now</span> <a class="pill ghost" href="bookshelf.html?q=llm">#llm</a> <a class="pill ghost" href="bookshelf.html?q=tokenization">#tokenization</a> <a class="pill ghost" href="bookshelf.html?q=sanskrit">#sanskrit</a>
+          </div>
+        </div>
+        <div class="lib-row" data-kind="essay" data-category="research-craft" data-favorite="1" data-time="2025" data-keywords="How to Read Research Papers, in 5 Minutes Mason Wang 2025 Practical research craft read the original 2026-12-17 5 min read research-methodology learning  A rapid 3-pass framework (Intuition → Empirics → Details) to extract actionable takeaways from complex technical papers without drowning in mathematical formalism. The three passes work best when you write down the paper&#x27;s claim in one sentence after each pass. If the third pass changes that sentence, you were reading the wrong part first.">
+          <a class="lib-link" data-note="reading-papers" href="bookshelf/reading-papers.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+            <span class="lib-main">
+              <span class="lib-title">How to Read Research Papers, in 5 Minutes</span>
+              <span class="lib-byline">Mason Wang <span class="sep">·</span> <time datetime="2025">2025</time> <span class="sep">·</span> <span class="rt"><svg class="rt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5 min read</span></span>
+            </span>
+          </a>
+          <div class="lib-pills">
+            <a class="pill c-rose" href="bookshelf.html?c=research-craft">research craft</a> <a class="pill ghost" href="bookshelf.html?q=research-methodology">#research-methodology</a> <a class="pill ghost" href="bookshelf.html?q=learning">#learning</a> <span class="rating-chip" title="Rated 5 out of 5" aria-label="Rated 5 out of 5"><span class="rating-stars" aria-hidden="true">★★★★★</span><span class="rating-num">5/5</span></span> <span class="fav-seal" title="favorite" aria-label="favorite">♥</span>
+          </div>
+        </div>
+        <div class="lib-row" data-kind="essay" data-category="life-craft" data-favorite="0" data-time="2024" data-keywords="Chaos Theory Tina Mai 2024  life &amp; craft read the original 2026-12-17 12 min read luck serendipity tech  A personal essay on luck as a form of agency: the small accidents — a schedule change, a cold DM, posting work in public — that compound into careers, and why the point is to stay in the game long enough for the right kind of luck to find you.">
+          <a class="lib-link" data-note="chaos-theory" href="bookshelf/chaos-theory.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+            <span class="lib-main">
+              <span class="lib-title">Chaos Theory</span>
+              <span class="lib-byline">Tina Mai <span class="sep">·</span> <time datetime="2024">2024</time> <span class="sep">·</span> <span class="rt"><svg class="rt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>12 min read</span></span>
+            </span>
+          </a>
+          <div class="lib-pills">
+            <a class="pill c-amber" href="bookshelf.html?c=life-craft">life &amp; craft</a> <span class="pill c-amber">reading now</span> <a class="pill ghost" href="bookshelf.html?q=luck">#luck</a> <a class="pill ghost" href="bookshelf.html?q=serendipity">#serendipity</a> <a class="pill ghost" href="bookshelf.html?q=tech">#tech</a>
+          </div>
+        </div>
+        <div class="lib-row" data-kind="paper" data-category="ai-ml" data-favorite="0" data-time="2023" data-keywords="Lost in the Middle: How Language Models Use Long Contexts Nelson F. Liu, Kevin Lin, John Hewitt, Ashwin Paranjape, Michele Bevilacqua, Fabio Petroni, Percy Liang 2023  ai &amp; ml read the original 2026-12-17 35 min read llm long-context evaluation  Shows that language models use long contexts unevenly: accuracy is highest when relevant information sits at the start or end of the input and drops sharply when it is buried in the middle — a U-shaped curve that persists even in models built for long context. Worth keeping in mind when building retrieval or agent pipelines: stuffing more documents into the prompt can bury the thing you actually need. Re-rank, place key evidence near the edges, and test for position sensitivity.">
+          <a class="lib-link" data-note="lost-in-the-middle" href="bookshelf/lost-in-the-middle.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+            <span class="lib-main">
+              <span class="lib-title">Lost in the Middle: How Language Models Use Long Contexts</span>
+              <span class="lib-byline">Nelson F. Liu, Kevin Lin, John Hewitt, Ashwin Paranjape, Michele Bevilacqua, Fabio Petroni, Percy Liang <span class="sep">·</span> <time datetime="2023">2023</time> <span class="sep">·</span> <span class="rt"><svg class="rt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>35 min read</span></span>
+            </span>
+          </a>
+          <div class="lib-pills">
+            <a class="pill c-plum" href="bookshelf.html?c=ai-ml">ai &amp; ml</a> <a class="pill ghost" href="bookshelf.html?q=llm">#llm</a> <a class="pill ghost" href="bookshelf.html?q=long-context">#long-context</a> <a class="pill ghost" href="bookshelf.html?q=evaluation">#evaluation</a>
+          </div>
+        </div>
+        <div class="lib-row" data-kind="paper" data-category="protocols" data-favorite="0" data-time="2023" data-keywords="The Messaging Layer Security (MLS) Protocol R. Barnes, B. Beurdouche, R. Robert, J. Millican, E. Omara, K. Cohn-Gordon 2023  protocols &amp; standards read the original 2026-12-17 2 hr read mls messaging cryptography e2ee  RFC 9420 standardises end-to-end encrypted group messaging: a tree-based ratchet gives asynchronous group key agreement with forward secrecy and post-compromise security, scaling to thousands of members without everyone needing to be online at once.">
+          <a class="lib-link" data-note="rfc-9420-mls" href="bookshelf/rfc-9420-mls.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+            <span class="lib-main">
+              <span class="lib-title">The Messaging Layer Security (MLS) Protocol</span>
+              <span class="lib-byline">R. Barnes, B. Beurdouche, R. Robert, J. Millican, E. Omara, K. Cohn-Gordon <span class="sep">·</span> <time datetime="2023">2023</time> <span class="sep">·</span> <span class="rt"><svg class="rt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>2 hr read</span></span>
+            </span>
+          </a>
+          <div class="lib-pills">
+            <a class="pill c-sky" href="bookshelf.html?c=protocols">protocols &amp; standards</a> <span class="pill c-amber">reading now</span> <a class="pill ghost" href="bookshelf.html?q=mls">#mls</a> <a class="pill ghost" href="bookshelf.html?q=messaging">#messaging</a> <a class="pill ghost" href="bookshelf.html?q=cryptography">#cryptography</a>
+          </div>
+        </div>
+        <div class="lib-row" data-kind="essay" data-category="hardware-systems" data-favorite="1" data-time="2020" data-keywords="A History of Nvidia Stream Multiprocessors Fabien Sanglard 2020  hardware &amp; systems read the original 2026-12-17 20 min read gpu cuda computer-architecture  A walk through the evolution of Nvidia&#x27;s Streaming Multiprocessor — from the unified Tesla SM (G80, 2006) through Fermi, Kepler, Maxwell, Pascal and Turing — and how each generation rebalanced cores, warps, clocks and memory bandwidth to keep pushing performance per watt. Each generation shows a different lever: Tesla unified the pipeline, Fermi doubled execution resources, Kepler chased efficiency, Maxwell trimmed cores back to warp size, Pascal leaned on process shrinks, and Turing added Tensor and RT cores.">
+          <a class="lib-link" data-note="nvidia-sms" href="bookshelf/nvidia-sms.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+            <span class="lib-main">
+              <span class="lib-title">A History of Nvidia Stream Multiprocessors</span>
+              <span class="lib-byline">Fabien Sanglard <span class="sep">·</span> <time datetime="2020">2020</time> <span class="sep">·</span> <span class="rt"><svg class="rt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>20 min read</span></span>
+            </span>
+          </a>
+          <div class="lib-pills">
+            <a class="pill c-sage" href="bookshelf.html?c=hardware-systems">hardware &amp; systems</a> <a class="pill ghost" href="bookshelf.html?q=gpu">#gpu</a> <a class="pill ghost" href="bookshelf.html?q=cuda">#cuda</a> <a class="pill ghost" href="bookshelf.html?q=computer-architecture">#computer-architecture</a> <span class="fav-seal" title="favorite" aria-label="favorite">♥</span>
+          </div>
+        </div>
+        <div class="lib-row" data-kind="paper" data-category="ethereum-evm" data-favorite="0" data-time="2014" data-keywords="Ethereum Yellow Paper Gavin Wood 2014  ethereum &amp; evm read the original 2026-12-17 60 min read ethereum evm specification  The formal specification of Ethereum — the EVM, world state, gas accounting, transaction execution and block validation written as precise mathematics. The reference you reach for when the docs (or a bug) run out of answers. Treat it like a reference manual rather than a cover-to-cover read. Search for the specific opcode family or gas rule you&#x27;re auditing, then follow the state transition equations around it.">
+          <a class="lib-link" data-note="ethereum-yellow-paper" href="bookshelf/ethereum-yellow-paper.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+            <span class="lib-main">
+              <span class="lib-title">Ethereum Yellow Paper</span>
+              <span class="lib-byline">Gavin Wood <span class="sep">·</span> <time datetime="2014">2014</time> <span class="sep">·</span> <span class="rt"><svg class="rt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>60 min read</span></span>
+            </span>
+          </a>
+          <div class="lib-pills">
+            <a class="pill c-sky" href="bookshelf.html?c=ethereum-evm">ethereum &amp; evm</a> <a class="pill ghost" href="bookshelf.html?q=ethereum">#ethereum</a> <a class="pill ghost" href="bookshelf.html?q=evm">#evm</a> <a class="pill ghost" href="bookshelf.html?q=specification">#specification</a> <span class="rating-chip" title="Rated 4 out of 5" aria-label="Rated 4 out of 5"><span class="rating-stars" aria-hidden="true">★★★★☆</span><span class="rating-num">4/5</span></span>
+          </div>
+        </div>
+    </div>
+  </main>
 </div>
 
+<footer class="site-footer">
+  <span class="foot-brand"><img class="pixel" src="assets/img/bug.svg" alt="">© 2026 Ritik Agarwal · built on paper &amp; ink</span>
+  <nav aria-label="Footer">
+    <a href="index.html">home</a>
+    <a href="about.html">about</a>
+    <a href="blog.html">writing</a>
+    <a href="portfolio.html">audits</a>
+    <a href="timeline.html">timeline</a>
+    <a href="cv.html">cv</a>
+    <a href="mailto:ritikagarwal570@gmail.com">email</a>
+    <a href="feed.xml">rss</a>
+  </nav>
+</footer>
+
+<div class="note-backdrop" id="note-backdrop" hidden></div>
+<aside class="note-drawer" id="note-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Reading note">
+  <div class="note-drawer-bar">
+    <span class="note-drawer-kicker">from the bookshelf</span>
+    <button class="note-close" id="note-close" type="button" aria-label="Close note">close <span aria-hidden="true">×</span></button>
+  </div>
+  <div class="note-drawer-content" id="note-drawer-content"></div>
+</aside>
+
+  <template id="note-tpl-sanskrit-token-efficiency"><header class="note-head">
+    <div class="note-kind-row">
+      <span class="pill paper">paper</span>
+      
+      <span class="pill c-amber">reading now</span>
+    </div>
+    <h1>Is Sanskrit the most token-efficient language? A quantitative study using GPT, Gemini, and SentencePiece</h1>
+    <div class="note-byline">
+      <span>Anshul Kumar</span> <span class="sep">·</span> <span>2026</span> <span class="sep">·</span> <span class="rt"><svg class="rt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>20 min read</span> <span class="sep">·</span> <span class="note-added">added 12.17.2026</span>
+    </div>
+    <div class="note-source-row">
+      <div class="note-tags">
+        <a class="tag" href="bookshelf.html?q=llm">#llm</a>
+        <a class="tag" href="bookshelf.html?q=tokenization">#tokenization</a>
+        <a class="tag" href="bookshelf.html?q=sanskrit">#sanskrit</a>
+        <a class="tag" href="bookshelf.html?q=multilingual">#multilingual</a>
+      </div>
+      <a class="source-btn" href="https://arxiv.org/pdf/2601.06142" target="_blank" rel="noopener">read the original <span class="arrow">↗</span></a>
+    </div>
+  </header>
+
+  <div class="note-body">
+      <section class="note-section">
+        <div class="note-k">tl;dr</div>
+        <p class="note-tldr">Compares tokenizers across 701 parallel Bhagavad Gita verses in Sanskrit, English and Hindi: Sanskrit packs roughly 2× more meaning per token than English or Hindi under SentencePiece, and even current GPT and Gemini tokenizers still fail to capture its compactness — a real token-cost bias for non-English users.</p>
+      </section>
+
+      <section class="note-section">
+        <div class="note-k">notes</div>
+        <div class="note-prose">
+          <p class="note-empty">No notes yet.</p>
+        </div>
+      </section>
+  </div></template>
+  <template id="note-tpl-reading-papers"><header class="note-head">
+    <div class="note-kind-row">
+      <span class="pill essay">essay</span>
+      <span class="badge badge-practical">Practical</span>
+      <span class="rating-chip" title="Rated 5 out of 5" aria-label="Rated 5 out of 5"><span class="rating-stars" aria-hidden="true">★★★★★</span><span class="rating-num">5/5</span></span>
+      <span class="fav-seal" title="favorite" aria-label="favorite">♥</span>
+    </div>
+    <h1>How to Read Research Papers, in 5 Minutes</h1>
+    <div class="note-byline">
+      <span>Mason Wang</span> <span class="sep">·</span> <span>2025</span> <span class="sep">·</span> <span class="rt"><svg class="rt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5 min read</span> <span class="sep">·</span> <span class="note-added">added 12.17.2026</span>
+    </div>
+    <div class="note-source-row">
+      <div class="note-tags">
+        <a class="tag" href="bookshelf.html?q=research-methodology">#research-methodology</a>
+        <a class="tag" href="bookshelf.html?q=learning">#learning</a>
+      </div>
+      <a class="source-btn" href="https://masonjwang.com/writing/reading-research" target="_blank" rel="noopener">read the original <span class="arrow">↗</span></a>
+    </div>
+  </header>
+
+  <div class="note-body">
+      <section class="note-section">
+        <div class="note-k">tl;dr</div>
+        <p class="note-tldr">A rapid 3-pass framework (Intuition → Empirics → Details) to extract actionable takeaways from complex technical papers without drowning in mathematical formalism.</p>
+      </section>
+
+      <section class="note-section">
+        <div class="note-k">notes</div>
+        <div class="note-prose">
+          <p>The three passes work best when you write down the paper's claim in one sentence after each pass. If the third pass changes that sentence, you were reading the wrong part first.</p>
+        </div>
+      </section>
+  </div></template>
+  <template id="note-tpl-chaos-theory"><header class="note-head">
+    <div class="note-kind-row">
+      <span class="pill essay">essay</span>
+      
+      <span class="pill c-amber">reading now</span>
+    </div>
+    <h1>Chaos Theory</h1>
+    <div class="note-byline">
+      <span>Tina Mai</span> <span class="sep">·</span> <span>2024</span> <span class="sep">·</span> <span class="rt"><svg class="rt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>12 min read</span> <span class="sep">·</span> <span class="note-added">added 12.17.2026</span>
+    </div>
+    <div class="note-source-row">
+      <div class="note-tags">
+        <a class="tag" href="bookshelf.html?q=luck">#luck</a>
+        <a class="tag" href="bookshelf.html?q=serendipity">#serendipity</a>
+        <a class="tag" href="bookshelf.html?q=tech">#tech</a>
+      </div>
+      <a class="source-btn" href="https://tinabmai.com/writing/chaos-theory" target="_blank" rel="noopener">read the original <span class="arrow">↗</span></a>
+    </div>
+  </header>
+
+  <div class="note-body">
+      <section class="note-section">
+        <div class="note-k">tl;dr</div>
+        <p class="note-tldr">A personal essay on luck as a form of agency: the small accidents — a schedule change, a cold DM, posting work in public — that compound into careers, and why the point is to stay in the game long enough for the right kind of luck to find you.</p>
+      </section>
+
+      <section class="note-section">
+        <div class="note-k">notes</div>
+        <div class="note-prose">
+          <p class="note-empty">No notes yet.</p>
+        </div>
+      </section>
+  </div></template>
+  <template id="note-tpl-lost-in-the-middle"><header class="note-head">
+    <div class="note-kind-row">
+      <span class="pill paper">paper</span>
+      
+      
+    </div>
+    <h1>Lost in the Middle: How Language Models Use Long Contexts</h1>
+    <div class="note-byline">
+      <span>Nelson F. Liu, Kevin Lin, John Hewitt, Ashwin Paranjape, Michele Bevilacqua, Fabio Petroni, Percy Liang</span> <span class="sep">·</span> <span>2023</span> <span class="sep">·</span> <span class="rt"><svg class="rt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>35 min read</span> <span class="sep">·</span> <span class="note-added">added 12.17.2026</span>
+    </div>
+    <div class="note-source-row">
+      <div class="note-tags">
+        <a class="tag" href="bookshelf.html?q=llm">#llm</a>
+        <a class="tag" href="bookshelf.html?q=long-context">#long-context</a>
+        <a class="tag" href="bookshelf.html?q=evaluation">#evaluation</a>
+      </div>
+      <a class="source-btn" href="https://arxiv.org/abs/2307.03172v3" target="_blank" rel="noopener">read the original <span class="arrow">↗</span></a>
+    </div>
+  </header>
+
+  <div class="note-body">
+      <section class="note-section">
+        <div class="note-k">tl;dr</div>
+        <p class="note-tldr">Shows that language models use long contexts unevenly: accuracy is highest when relevant information sits at the start or end of the input and drops sharply when it is buried in the middle — a U-shaped curve that persists even in models built for long context.</p>
+      </section>
+
+      <section class="note-section">
+        <div class="note-k">notes</div>
+        <div class="note-prose">
+          <p>Worth keeping in mind when building retrieval or agent pipelines: stuffing more documents into the prompt can bury the thing you actually need. Re-rank, place key evidence near the edges, and test for position sensitivity.</p>
+        </div>
+      </section>
+  </div></template>
+  <template id="note-tpl-rfc-9420-mls"><header class="note-head">
+    <div class="note-kind-row">
+      <span class="pill paper">paper</span>
+      
+      <span class="pill c-amber">reading now</span>
+    </div>
+    <h1>The Messaging Layer Security (MLS) Protocol</h1>
+    <div class="note-byline">
+      <span>R. Barnes, B. Beurdouche, R. Robert, J. Millican, E. Omara, K. Cohn-Gordon</span> <span class="sep">·</span> <span>2023</span> <span class="sep">·</span> <span class="rt"><svg class="rt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>2 hr read</span> <span class="sep">·</span> <span class="note-added">added 12.17.2026</span>
+    </div>
+    <div class="note-source-row">
+      <div class="note-tags">
+        <a class="tag" href="bookshelf.html?q=mls">#mls</a>
+        <a class="tag" href="bookshelf.html?q=messaging">#messaging</a>
+        <a class="tag" href="bookshelf.html?q=cryptography">#cryptography</a>
+        <a class="tag" href="bookshelf.html?q=e2ee">#e2ee</a>
+      </div>
+      <a class="source-btn" href="https://www.rfc-editor.org/rfc/rfc9420.html" target="_blank" rel="noopener">read the original <span class="arrow">↗</span></a>
+    </div>
+  </header>
+
+  <div class="note-body">
+      <section class="note-section">
+        <div class="note-k">tl;dr</div>
+        <p class="note-tldr">RFC 9420 standardises end-to-end encrypted group messaging: a tree-based ratchet gives asynchronous group key agreement with forward secrecy and post-compromise security, scaling to thousands of members without everyone needing to be online at once.</p>
+      </section>
+
+      <section class="note-section">
+        <div class="note-k">notes</div>
+        <div class="note-prose">
+          <p class="note-empty">No notes yet.</p>
+        </div>
+      </section>
+  </div></template>
+  <template id="note-tpl-nvidia-sms"><header class="note-head">
+    <div class="note-kind-row">
+      <span class="pill essay">essay</span>
+      
+      <span class="fav-seal" title="favorite" aria-label="favorite">♥</span>
+    </div>
+    <h1>A History of Nvidia Stream Multiprocessors</h1>
+    <div class="note-byline">
+      <span>Fabien Sanglard</span> <span class="sep">·</span> <span>2020</span> <span class="sep">·</span> <span class="rt"><svg class="rt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>20 min read</span> <span class="sep">·</span> <span class="note-added">added 12.17.2026</span>
+    </div>
+    <div class="note-source-row">
+      <div class="note-tags">
+        <a class="tag" href="bookshelf.html?q=gpu">#gpu</a>
+        <a class="tag" href="bookshelf.html?q=cuda">#cuda</a>
+        <a class="tag" href="bookshelf.html?q=computer-architecture">#computer-architecture</a>
+      </div>
+      <a class="source-btn" href="https://fabiensanglard.net/cuda/" target="_blank" rel="noopener">read the original <span class="arrow">↗</span></a>
+    </div>
+  </header>
+
+  <div class="note-body">
+      <section class="note-section">
+        <div class="note-k">tl;dr</div>
+        <p class="note-tldr">A walk through the evolution of Nvidia's Streaming Multiprocessor — from the unified Tesla SM (G80, 2006) through Fermi, Kepler, Maxwell, Pascal and Turing — and how each generation rebalanced cores, warps, clocks and memory bandwidth to keep pushing performance per watt.</p>
+      </section>
+
+      <section class="note-section">
+        <div class="note-k">notes</div>
+        <div class="note-prose">
+          <p>Each generation shows a different lever: Tesla unified the pipeline, Fermi doubled execution resources, Kepler chased efficiency, Maxwell trimmed cores back to warp size, Pascal leaned on process shrinks, and Turing added Tensor and RT cores.</p>
+        </div>
+      </section>
+  </div></template>
+  <template id="note-tpl-ethereum-yellow-paper"><header class="note-head">
+    <div class="note-kind-row">
+      <span class="pill paper">paper</span>
+      
+      <span class="rating-chip" title="Rated 4 out of 5" aria-label="Rated 4 out of 5"><span class="rating-stars" aria-hidden="true">★★★★☆</span><span class="rating-num">4/5</span></span>
+    </div>
+    <h1>Ethereum Yellow Paper</h1>
+    <div class="note-byline">
+      <span>Gavin Wood</span> <span class="sep">·</span> <span>2014</span> <span class="sep">·</span> <span class="rt"><svg class="rt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>60 min read</span> <span class="sep">·</span> <span class="note-added">added 12.17.2026</span>
+    </div>
+    <div class="note-source-row">
+      <div class="note-tags">
+        <a class="tag" href="bookshelf.html?q=ethereum">#ethereum</a>
+        <a class="tag" href="bookshelf.html?q=evm">#evm</a>
+        <a class="tag" href="bookshelf.html?q=specification">#specification</a>
+      </div>
+      <a class="source-btn" href="https://ethereum.github.io/yellowpaper/paper.pdf" target="_blank" rel="noopener">read the original <span class="arrow">↗</span></a>
+    </div>
+  </header>
+
+  <div class="note-body">
+      <section class="note-section">
+        <div class="note-k">tl;dr</div>
+        <p class="note-tldr">The formal specification of Ethereum — the EVM, world state, gas accounting, transaction execution and block validation written as precise mathematics. The reference you reach for when the docs (or a bug) run out of answers.</p>
+      </section>
+
+      <section class="note-section">
+        <div class="note-k">notes</div>
+        <div class="note-prose">
+          <p>Treat it like a reference manual rather than a cover-to-cover read. Search for the specific opcode family or gas rule you're auditing, then follow the state transition equations around it.</p>
+        </div>
+      </section>
+  </div></template>
+
+<script src="assets/bookshelf.js"></script>
+<script src="assets/palette.js"></script>
+<script src="assets/theme.js"></script>
 </body>
 </html>

@@ -2,244 +2,79 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{if(localStorage.getItem("ritik-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
   <title>Curriculum Vitae — Ritik Agarwal</title>
-  <meta name="description" content="Curriculum Vitae of Ritik Agarwal — smart contract security researcher and security engineer.">
+  <meta name="description" content="Curriculum Vitae of Ritik Agarwal — independent smart contract security researcher. Experience, systems projects, hackathons, education and technical skills.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/main.css">
-  <style>
-
-:root {
-  --measure: 720px;
-}
-body {
-  margin: 0;
-  padding: 0;
-  background-color: #ffffff;
-  color: #1c1c1c;
-  font-family: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif;
-  font-size: 18px;
-  line-height: 1.68;
-  -webkit-font-smoothing: antialiased;
-}
-.container {
-  max-width: var(--measure);
-  margin: 0 auto;
-  padding: 48px 22px 80px 22px;
-}
-.site-header {
-  margin-bottom: 40px;
-  padding-bottom: 22px;
-  border-bottom: 1px solid #e2e2e2;
-}
-.site-title {
-  font-family: Charter, Georgia, serif;
-  font-size: 1.65rem;
-  font-weight: 700;
-  line-height: 1.25;
-  margin: 0 0 6px 0;
-  color: #1c1c1c;
-}
-.site-title a {
-  color: inherit;
-  text-decoration: none;
-}
-.site-subtitle {
-  font-family: Charter, Georgia, serif;
-  font-style: italic;
-  font-size: 0.98rem;
-  color: #4a4a4a;
-  margin: 0 0 16px 0;
-}
-.site-nav {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  font-size: 0.9rem;
-  margin-top: 14px;
-}
-.site-nav a {
-  color: #1c1c1c;
-  text-decoration: none;
-  margin-right: 8px;
-  padding-bottom: 2px;
-}
-.site-nav a:hover, .site-nav a.active {
-  color: #0b57d0;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.site-nav .nav-sep {
-  color: #6e6e6e;
-  margin-right: 8px;
-  user-select: none;
-}
-h1, h2, h3 {
-  font-family: Charter, Georgia, serif;
-  color: #1c1c1c;
-  line-height: 1.3;
-  font-weight: 700;
-}
-h1 { font-size: 1.5rem; margin: 36px 0 16px 0; }
-h2 { font-size: 1.25rem; margin: 36px 0 12px 0; padding-top: 8px; }
-h3 { font-size: 1.08rem; margin: 24px 0 8px 0; }
-p { margin: 0 0 18px 0; }
-a {
-  color: #0b57d0;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-}
-a:hover { color: #083c91; }
-ul, ol { margin: 0 0 20px 0; padding-left: 28px; }
-li { margin-bottom: 8px; }
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 24px 0;
-  font-size: 0.92rem;
-  line-height: 1.5;
-}
-th, td {
-  text-align: left;
-  padding: 10px 12px;
-  vertical-align: top;
-}
-th {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  font-weight: 600;
-  font-size: 0.82rem;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: #4a4a4a;
-  border-top: 1px solid #e2e2e2;
-  border-bottom: 2px solid #e2e2e2;
-}
-td { border-bottom: 1px solid #eeeeee; }
-tbody tr:last-child td { border-bottom: 1px solid #e2e2e2; }
-code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.86em;
-  background-color: #f5f6f8;
-  border: 1px solid #e1e4e8;
-  border-radius: 3px;
-  padding: 0.15em 0.35em;
-  color: #24292e;
-}
-pre {
-  background-color: #f5f6f8;
-  border: 1px solid #e1e4e8;
-  border-radius: 4px;
-  padding: 14px 16px;
-  overflow-x: auto;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.84rem;
-  line-height: 1.5;
-  margin: 20px 0;
-}
-.note-box {
-  background-color: #fafafa;
-  border-left: 3px solid #888888;
-  padding: 14px 18px;
-  margin: 22px 0;
-  font-size: 0.94rem;
-}
-.note-box p:last-child { margin-bottom: 0; }
-.essay-list { list-style: none; padding: 0; margin: 20px 0; }
-.essay-item { margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid #eeeeee; }
-.essay-item:last-child { border-bottom: none; }
-.essay-date {
-  font-family: ui-monospace, monospace;
-  font-size: 0.82rem;
-  color: #6e6e6e;
-  display: inline-block;
-  min-width: 110px;
-}
-.essay-title {
-  font-size: 1.05rem;
-  font-weight: 700;
-}
-.essay-abstract {
-  font-size: 0.92rem;
-  color: #4a4a4a;
-  margin: 6px 0 0 0;
-  line-height: 1.55;
-}
-.timeline-entry {
-  margin-bottom: 30px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid #eeeeee;
-}
-.timeline-entry:last-child { border-bottom: none; }
-.timeline-year {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: #6e6e6e;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 4px;
-}
-.timeline-heading {
-  font-size: 1.15rem;
-  font-weight: 700;
-  margin: 0 0 8px 0;
-}
-.site-footer {
-  margin-top: 60px;
-  padding-top: 24px;
-  border-top: 1px solid #e2e2e2;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  font-size: 0.85rem;
-  color: #6e6e6e;
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.site-footer a { color: #4a4a4a; text-decoration: none; }
-.site-footer a:hover { text-decoration: underline; }
-@media (max-width: 640px) {
-  html { font-size: 17px; }
-  .container { padding: 30px 16px 60px 16px; }
-  .essay-date { display: block; margin-bottom: 2px; }
-  table { display: block; overflow-x: auto; }
-}
-
-  </style>
+  <link rel="canonical" href="https://ritik-agarwal50.github.io/cv.html">
+  <meta name="theme-color" content="#efe9dc">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ritik Agarwal">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Curriculum Vitae">
+  <meta property="og:description" content="Curriculum Vitae of Ritik Agarwal — independent smart contract security researcher. Experience, systems projects, hackathons, education and technical skills.">
+  <meta property="og:url" content="https://ritik-agarwal50.github.io/cv.html">
+  <meta property="og:image" content="https://ritik-agarwal50.github.io/assets/img/og/og-cv.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Curriculum Vitae — Ritik Agarwal">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Curriculum Vitae">
+  <meta name="twitter:description" content="Curriculum Vitae of Ritik Agarwal — independent smart contract security researcher. Experience, systems projects, hackathons, education and technical skills.">
+  <meta name="twitter:image" content="https://ritik-agarwal50.github.io/assets/img/og/og-cv.png">
+  <link rel="alternate" type="application/rss+xml" title="Ritik Agarwal — Writing" href="https://ritik-agarwal50.github.io/feed.xml">
 </head>
 <body>
 
-<div class="container">
-
-  <header class="site-header">
-    <div class="site-title"><a href="index.html">Ritik Agarwal</a></div>
-    <div class="site-subtitle">Smart contract security researcher &amp; security engineer</div>
-    <nav class="site-nav">
-      <a href="index.html">Home</a> <span class="nav-sep">·</span> <a href="portfolio.html">Audits & Findings</a> <span class="nav-sep">·</span> <a href="timeline.html">Timeline</a> <span class="nav-sep">·</span> <a href="blog.html">Writing & Notes</a> <span class="nav-sep">·</span> <a href="about.html">About</a> <span class="nav-sep">·</span> <a href="cv.html" class="active">CV</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><img class="pixel" src="assets/img/star.svg" alt="">ritik<span class="brand-dot">.</span>a.</a>
+    <nav class="topnav" aria-label="Main">
+      <a href="about.html">about</a>
+      <a href="blog.html">writing</a>
+      <a href="portfolio.html">audits</a>
+      <a href="bookshelf.html">bookshelf</a>
+      <a href="timeline.html">timeline</a>
+      <a href="cv.html" class="active" aria-current="page">cv</a>
     </nav>
-  </header>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="switch to dark mode" aria-pressed="false">
+      <img class="pixel icon-sun" src="assets/img/sun.svg" alt="">
+      <img class="pixel icon-moon" src="assets/img/moon.svg" alt="">
+    </button>
+    <a class="bug-link" href="bookshelf.html" aria-label="Visit the bookshelf" title="currently reading">
+      <img class="pixel" src="assets/img/bug.svg" alt="">
+    </a>
+  </div>
+</header>
 
-  <main>
-    <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 12px;">
-      <h1 style="margin: 0;">Curriculum Vitae</h1>
-      <div>
-        <a href="asset/Ritik_Resume.pdf" target="_blank" rel="noopener" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 0.9rem; font-weight: 600;">
-          Download PDF Resume ↓
-        </a>
+<div class="page narrow">
+  <main id="main-content">
+    <header class="page-head">
+      <div class="page-art">
+        <div class="art-wrap"><img class="pixel" src="assets/img/orderbook.svg" alt="Pixel-art ledger" width="136" height="136"></div>
       </div>
-    </div>
-
-    <p style="font-size: 0.95rem; color: #4a4a4a; margin-bottom: 28px;">
-      Ahmedabad, India · <a href="mailto:ritikagarwal570@gmail.com">ritikagarwal570@gmail.com</a> · <a href="https://github.com/Ritik-Agarwal50" target="_blank" rel="noopener">GitHub</a> · <a href="https://x.com/RitikkAgarwalll" target="_blank" rel="noopener">Twitter/X</a>
-    </p>
-
-    <div class="cv-section">
-      <h2>Experience</h2>
-
-      <div class="cv-item">
-        <div class="cv-item-header">
-          <span style="font-weight: 700;">Independent Smart Contract Security Researcher</span>
-          <span style="font-family: monospace; font-size: 0.82rem; color: #6e6e6e;">January 2025 — Present</span>
+      <div>
+        <div class="kicker">curriculum vitae</div>
+        <h1>the <em>résumé</em>.</h1>
+        <p class="lede">Ahmedabad, India · <a href="mailto:ritikagarwal570@gmail.com">ritikagarwal570@gmail.com</a> · <a class="ext" href="https://github.com/Ritik-Agarwal50" target="_blank" rel="noopener">GitHub</a> · <a class="ext" href="https://x.com/RitikkAgarwalll" target="_blank" rel="noopener">Twitter/X</a></p>
+        <div class="cv-head-actions">
+          <a class="pill paper" style="padding:7px 12px;font-size:11.5px" href="assets/files/Ritik_Agarwal_Resume.pdf" target="_blank" rel="noopener">download PDF resume ↓</a>
+          <a class="pill ghost" style="padding:7px 12px;font-size:11.5px" href="portfolio.html">audit record →</a>
         </div>
-        <div style="font-style: italic; color: #4a4a4a; font-size: 0.92rem; margin-bottom: 6px;">Competitive Audit Platforms &amp; Private Engagements</div>
+      </div>
+    </header>
+
+    <section class="cv-section">
+      <div class="section-kicker">01 — experience</div>
+      <h2 class="block-title">Experience</h2>
+      <div class="cv-item">
+        <div class="cv-item-head">
+          <span class="role">Independent Smart Contract Security Researcher</span>
+          <span class="when">January 2025 — present</span>
+        </div>
+        <div class="where">Competitive audit platforms &amp; private engagements</div>
         <ul>
           <li>Placed <strong>3rd out of 723 security researchers</strong> in Cantina's Kuru Protocol security review, identifying 4 validated vulnerabilities in order-book DEX and vault accounting logic.</li>
           <li>Discovered and validated <strong>18 security vulnerabilities</strong> (Highs and Mediums) across 8 public audit competitions on Cantina, Sherlock, CodeHawks, and Guardian.</li>
@@ -247,17 +82,18 @@ pre {
           <li>Authored deterministic Foundry proofs-of-concept demonstrating concrete exploit profitability, invariant breaches, and minimal remediation diffs.</li>
         </ul>
       </div>
-    </div>
+    </section>
 
-    <div class="cv-section">
-      <h2>Systems &amp; Engineering Projects</h2>
+    <section class="cv-section" id="projects">
+      <div class="section-kicker">02 — systems &amp; engineering</div>
+      <h2 class="block-title">Projects</h2>
 
       <div class="cv-item">
-        <div class="cv-item-header">
-          <span style="font-weight: 700;">Shim — Package Manager Security Proxy</span>
-          <span style="font-family: monospace; font-size: 0.82rem; color: #6e6e6e;">2025 — 2026</span>
+        <div class="cv-item-head">
+          <span class="role">Shim — Package Manager Security Proxy</span>
+          <span class="when">2025 — 2026</span>
         </div>
-        <div style="font-style: italic; color: #4a4a4a; font-size: 0.92rem; margin-bottom: 6px;">Co-Founder &amp; Security Engineer (Go)</div>
+        <div class="where">Co-founder &amp; Security Engineer (Go)</div>
         <ul>
           <li>Engineered a Go-based security layer intercepting <code>npm</code>, <code>pnpm</code>, and <code>yarn</code> lifecycle script executions.</li>
           <li>Designed a local rule-evaluation engine and IPC daemon architecture to identify malicious pre/post-install hooks and prevent software supply-chain poisoning.</li>
@@ -266,80 +102,89 @@ pre {
       </div>
 
       <div class="cv-item">
-        <div class="cv-item-header">
-          <span style="font-weight: 700;">Uniswap v4 Take-Profit Order Hook</span>
-          <span style="font-family: monospace; font-size: 0.82rem; color: #6e6e6e;">2024</span>
+        <div class="cv-item-head">
+          <span class="role">Uniswap v4 Take-Profit Order Hook</span>
+          <span class="when">2024</span>
         </div>
-        <div style="font-style: italic; color: #4a4a4a; font-size: 0.92rem; margin-bottom: 6px;">Developer (Solidity &amp; Foundry)</div>
+        <div class="where">Developer (Solidity &amp; Foundry)</div>
         <ul>
           <li>Implemented custom Uniswap v4 pool hooks automating on-chain limit order execution based on tick boundary crosses without centralized keeper bots.</li>
         </ul>
       </div>
 
       <div class="cv-item">
-        <div class="cv-item-header">
-          <span style="font-weight: 700;">Account Abstraction DApp</span>
-          <span style="font-family: monospace; font-size: 0.82rem; color: #6e6e6e;">2023</span>
+        <div class="cv-item-head">
+          <span class="role">Account Abstraction DApp</span>
+          <span class="when">2023</span>
         </div>
-        <div style="font-style: italic; color: #4a4a4a; font-size: 0.92rem; margin-bottom: 6px;">Technical Lead (ERC-4337, Next.js, Alchemy)</div>
+        <div class="where">Technical Lead (ERC-4337, Next.js, Alchemy)</div>
         <ul>
           <li>Architected smart contract wallet infrastructure using ERC-4337 bundlers and paymasters. Won 2nd Place at Cyber Shadez hackathon.</li>
         </ul>
       </div>
-    </div>
+    </section>
 
-    <div class="cv-section">
-      <h2>Hackathons &amp; Honors</h2>
-      <ul>
-        <li><strong>Cyber Shadez (1st Place, 2023):</strong> Won 1st place for <em>Sandesh</em>, a decentralized encrypted messaging protocol.</li>
-        <li><strong>DU Hacks (Polygon Track Winner, 2023):</strong> Won Polygon track for <em>Save Tiger</em>, an ERC-721 conservation funding DApp.</li>
-        <li><strong>Cyber Shadez (2nd Place, 2023):</strong> 2nd place for Account Abstraction infrastructure using Next.js, Prisma, and Supabase.</li>
-      </ul>
-    </div>
-
-    <div class="cv-section">
-      <h2>Education</h2>
-
-      <div class="cv-item">
-        <div class="cv-item-header">
-          <span style="font-weight: 700;">Jain University</span>
-          <span style="font-family: monospace; font-size: 0.82rem; color: #6e6e6e;">2024 — Present</span>
-        </div>
-        <div style="font-style: italic; color: #4a4a4a; font-size: 0.92rem; margin-bottom: 6px;">Master of Computer Applications (MCA)</div>
+    <section class="cv-section">
+      <div class="section-kicker">03 — honors</div>
+      <h2 class="block-title">Hackathons &amp; honors</h2>
+      <div class="prose">
+        <ul>
+          <li><strong>Cyber Shadez (1st Place, 2023):</strong> Won 1st place for <em>Sandesh</em>, a decentralized encrypted messaging protocol.</li>
+          <li><strong>DU Hacks (Polygon Track Winner, 2023):</strong> Won Polygon track for <em>Save Tiger</em>, an ERC-721 conservation funding DApp.</li>
+          <li><strong>Cyber Shadez (2nd Place, 2023):</strong> 2nd place for Account Abstraction infrastructure using Next.js, Prisma, and Supabase.</li>
+        </ul>
       </div>
+    </section>
 
+    <section class="cv-section">
+      <div class="section-kicker">04 — education</div>
+      <h2 class="block-title">Education</h2>
       <div class="cv-item">
-        <div class="cv-item-header">
-          <span style="font-weight: 700;">GLS University</span>
-          <span style="font-family: monospace; font-size: 0.82rem; color: #6e6e6e;">2021 — 2024</span>
+        <div class="cv-item-head">
+          <span class="role">Jain University</span>
+          <span class="when">2024 — present</span>
         </div>
-        <div style="font-style: italic; color: #4a4a4a; font-size: 0.92rem; margin-bottom: 6px;">Bachelor of Computer Applications (BCA) · Graduated with 84%</div>
+        <div class="where">Master of Computer Applications (MCA)</div>
       </div>
-    </div>
+      <div class="cv-item">
+        <div class="cv-item-head">
+          <span class="role">GLS University</span>
+          <span class="when">2021 — 2024</span>
+        </div>
+        <div class="where">Bachelor of Computer Applications (BCA) · graduated with 84%</div>
+      </div>
+    </section>
 
-    <div class="cv-section">
-      <h2>Technical Skills</h2>
-      <ul>
-        <li><strong>Smart Contract Security:</strong> EVM opcodes, Foundry (Forge/Anvil/Cast), Slither, Invariant Testing, Reentrancy, Oracle Latency, ERC-4626 Vaults.</li>
-        <li><strong>Programming:</strong> Solidity, Go (Golang), Python, JavaScript/TypeScript, SQL, Bash.</li>
-        <li><strong>Research Interests:</strong> Zero-Knowledge Proofs (KZG commitments, R1CS arithmetization), Applied Cryptography, Software Supply-Chain Security.</li>
-      </ul>
-    </div>
+    <section class="cv-section">
+      <div class="section-kicker">05 — toolkit</div>
+      <h2 class="block-title">Technical skills</h2>
+      <dl class="cv-skills">
+        <dt>security</dt>
+        <dd>EVM opcodes, Foundry (Forge/Anvil/Cast), Slither, invariant testing, reentrancy, oracle latency, ERC-4626 vaults.</dd>
+        <dt>programming</dt>
+        <dd>Solidity, Go (Golang), Python, JavaScript/TypeScript, SQL, Bash.</dd>
+        <dt>research</dt>
+        <dd>Zero-knowledge proofs (KZG commitments, R1CS arithmetization), applied cryptography, software supply-chain security.</dd>
+      </dl>
+    </section>
   </main>
-
-  <footer class="site-footer">
-    <div>&copy; 2026 Ritik Agarwal · Independent Security Researcher</div>
-    <div>
-      <a href="index.html">Home</a> · 
-      <a href="portfolio.html">Audits</a> · 
-      <a href="timeline.html">Timeline</a> · 
-      <a href="blog.html">Notes</a> · 
-      <a href="about.html">About</a> · 
-      <a href="cv.html">CV</a>
-    </div>
-  </footer>
-
 </div>
 
+<footer class="site-footer">
+  <span class="foot-brand"><img class="pixel" src="assets/img/bug.svg" alt="">© 2026 Ritik Agarwal · built on paper &amp; ink</span>
+  <nav aria-label="Footer">
+    <a href="index.html">home</a>
+    <a href="about.html">about</a>
+    <a href="blog.html">writing</a>
+    <a href="portfolio.html">audits</a>
+    <a href="bookshelf.html">bookshelf</a>
+    <a href="timeline.html">timeline</a>
+    <a href="mailto:ritikagarwal570@gmail.com">email</a>
+    <a href="feed.xml">rss</a>
+  </nav>
+</footer>
+
+<script src="assets/palette.js"></script>
+<script src="assets/theme.js"></script>
 </body>
 </html>

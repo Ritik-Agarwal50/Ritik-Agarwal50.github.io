@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ritik-agarwal50.github.io/sitemap.xml

@@ -2,66 +2,141 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{if(localStorage.getItem("ritik-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
   <title>Timber Merkle Tree: Structure, Optimization, and Verification — Ritik Agarwal</title>
+  <meta name="description" content="How incremental Merkle trees keep an append-only cryptographic root on-chain using frontier node caching, zero-hash precomputation and Solidity membership proofs.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/main.css">
-  <style>
-    body { margin: 0; padding: 0; background: #ffffff; color: #1c1c1c; font-family: Charter, Georgia, serif; font-size: 18px; line-height: 1.68; }
-    .container { max-width: 720px; margin: 0 auto; padding: 48px 22px 80px 22px; }
-    .site-header { margin-bottom: 40px; padding-bottom: 22px; border-bottom: 1px solid #e2e2e2; }
-    .site-title { font-size: 1.65rem; font-weight: 700; margin: 0 0 6px 0; }
-    .site-title a { color: inherit; text-decoration: none; }
-    .site-subtitle { font-style: italic; font-size: 0.98rem; color: #4a4a4a; margin: 0 0 16px 0; }
-    .site-nav { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 0.9rem; }
-    .site-nav a { color: #1c1c1c; text-decoration: none; margin-right: 8px; }
-    .site-nav a:hover, .site-nav a.active { color: #0b57d0; text-decoration: underline; }
-    .site-nav .nav-sep { color: #6e6e6e; margin-right: 8px; }
-    h1 { font-size: 1.55rem; margin: 36px 0 16px 0; }
-    h2 { font-size: 1.25rem; margin: 36px 0 12px 0; padding-top: 8px; }
-    a { color: #0b57d0; text-decoration: underline; }
-    code { font-family: monospace; font-size: 0.86em; background: #f5f6f8; border: 1px solid #e1e4e8; border-radius: 3px; padding: 0.15em 0.35em; }
-    pre { background: #f5f6f8; border: 1px solid #e1e4e8; border-radius: 4px; padding: 14px 16px; overflow-x: auto; font-family: monospace; font-size: 0.84rem; line-height: 1.5; margin: 20px 0; }
-    .post-meta { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 0.88rem; color: #6e6e6e; margin-bottom: 24px; }
-    .note-box { background: #fafafa; border-left: 3px solid #888888; padding: 14px 18px; margin: 22px 0; font-size: 0.94rem; }
-    .site-footer { margin-top: 60px; padding-top: 24px; border-top: 1px solid #e2e2e2; font-family: sans-serif; font-size: 0.85rem; color: #6e6e6e; display: flex; justify-content: space-between; }
-    .site-footer a { color: #4a4a4a; text-decoration: none; }
-  </style>
+  <link rel="canonical" href="https://ritik-agarwal50.github.io/posts/timber-merkle-tree.html">
+  <meta name="theme-color" content="#efe9dc">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ritik Agarwal">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Timber Merkle Tree: Structure, Optimization, and Verification">
+  <meta property="og:description" content="How incremental Merkle trees keep an append-only cryptographic root on-chain using frontier node caching, zero-hash precomputation and Solidity membership proofs.">
+  <meta property="og:url" content="https://ritik-agarwal50.github.io/posts/timber-merkle-tree.html">
+  <meta property="og:image" content="https://ritik-agarwal50.github.io/assets/img/og/og-post-timber.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Timber Merkle Tree: Structure, Optimization, and Verification — Ritik Agarwal">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Timber Merkle Tree: Structure, Optimization, and Verification">
+  <meta name="twitter:description" content="How incremental Merkle trees keep an append-only cryptographic root on-chain using frontier node caching, zero-hash precomputation and Solidity membership proofs.">
+  <meta name="twitter:image" content="https://ritik-agarwal50.github.io/assets/img/og/og-post-timber.png">
+  <link rel="alternate" type="application/rss+xml" title="Ritik Agarwal — Writing" href="https://ritik-agarwal50.github.io/feed.xml">
 </head>
 <body>
-<div class="container">
-  <header class="site-header">
-    <div class="site-title"><a href="../index.html">Ritik Agarwal</a></div>
-    <div class="site-subtitle">Smart contract security researcher &amp; security engineer</div>
-    <nav class="site-nav">
-      <a href="../index.html">Home</a> <span class="nav-sep">·</span>
-      <a href="../portfolio.html">Audits &amp; Findings</a> <span class="nav-sep">·</span>
-      <a href="../timeline.html">Timeline</a> <span class="nav-sep">·</span>
-      <a href="../blog.html" class="active">Writing &amp; Notes</a> <span class="nav-sep">·</span>
-      <a href="../about.html">About</a> <span class="nav-sep">·</span>
-      <a href="../cv.html">CV</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html"><img class="pixel" src="../assets/img/star.svg" alt="">ritik<span class="brand-dot">.</span>a.</a>
+    <nav class="topnav" aria-label="Main">
+      <a href="../about.html">about</a>
+      <a href="../blog.html" class="active" aria-current="page">writing</a>
+      <a href="../portfolio.html">audits</a>
+      <a href="../bookshelf.html">bookshelf</a>
+      <a href="../timeline.html">timeline</a>
+      <a href="../cv.html">cv</a>
     </nav>
-  </header>
-  <article>
-    <div class="post-meta">September 04, 2026 · Cryptography · EVM Data Structures</div>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="switch to dark mode" aria-pressed="false">
+      <img class="pixel icon-sun" src="../assets/img/sun.svg" alt="">
+      <img class="pixel icon-moon" src="../assets/img/moon.svg" alt="">
+    </button>
+    <a class="bug-link" href="../bookshelf.html" aria-label="Visit the bookshelf" title="currently reading">
+      <img class="pixel" src="../assets/img/bug.svg" alt="">
+    </a>
+  </div>
+</header>
+
+<main id="main-content" class="article-shell">
+  <header class="post-header">
+    <a class="back-link" href="../blog.html"><span class="arrow">←</span> all writing</a>
     <h1>Timber Merkle Tree: Structure, Optimization, and Verification</h1>
-    <p>On September 4, 2026, Notional Finance was attacked, resulting in a loss of approximately .73 million. All it took was one unsafe cast to exploit it.</p>
-    <h2>Context</h2>
-    <p>Notional uses fCash to represent cash claims and liabilities at a specific maturity. A cash receiver holds positive fCash balance, while a payer holds negative balance.</p>
-    <h2>Root Cause</h2>
-    <p>The core issue lives in <code>ExchangeRate._convertToETH()</code>:</p>
-    <pre><code>function _convertToETH(Rate memory er, uint256 baseDecimals, int256 balance) internal view returns (int256) {
-    uint256 rate = _fetchExchangeRate(er, true);
-    uint128 absBalance = uint128(balance.abs()); // Truncation flaw!
-    int256 result = int256(SafeCast.toUint128(rate.mul(absBalance)...));
-    return balance > 0 ? result : result.neg();
-}</code></pre>
-    <p>The liability reached exactly <code>-2^128</code>. Narrowing this 256-bit absolute value to <code>uint128</code> overflows and truncates to <code>0</code>! The free collateral check <code>fc &gt;= 0</code> passed, allowing an undercollateralized account to establish huge claims and drain reserves.</p>
-    <div class="note-box"><strong>Key Takeaway:</strong> Whenever an EVM contract casts a higher-width integer (like <code>int256</code> or <code>uint256</code>) into a narrower width (like <code>uint128</code>), it must use OpenZeppelin's <code>SafeCast</code> library or check explicit bounds.</div>
+    <div class="post-meta">
+      <time datetime="2026-09-04">09.04.2026</time> <span class="dot">⋅</span> cryptography <span class="dot">⋅</span> evm data structures <span class="dot">⋅</span> merkle trees <span class="dot">⋅</span> <span class="read-time">4 min read</span>
+    </div>
+  </header>
+
+  <article class="post-body">
+<p>The Timber Merkle Tree is an optimized variation of a Merkle tree designed to reduce on-chain storage while retaining verifiable integrity. It stores selected data on-chain and emits the remaining data as events for off-chain indexing.</p>
+<p>This balances security and scalability: the chain keeps the data needed to commit to the tree, while an off-chain store can retain the nodes needed to construct proofs.</p>
+<h2 id="what-is-a-timber-merkle-tree">What Is a Timber Merkle Tree?</h2>
+<p>A normal Merkle tree represents a collection of data as a single root hash. Each leaf is a hash of data, and every internal node is computed by hashing its two child nodes.</p>
+<p>In a Timber Merkle Tree, not every node is persisted in contract storage. Nodes outside the on-chain frontier can be emitted as events and indexed off-chain, while the frontier and Merkle root remain on-chain.</p>
+<h2 id="key-components">Key Components</h2>
+<h3 id="leaf-nodes">Leaf nodes</h3>
+<p>Leaves are hashes of the underlying data, such as transactions. In the diagram below, <code>L1</code>, <code>L3</code>, and <code>L4</code> are emitted as events for off-chain storage, while <code>L2</code> is retained on-chain as part of the frontier.</p>
+<h3 id="internal-nodes">Internal nodes</h3>
+<p>An internal node is calculated by concatenating and hashing two child nodes:</p>
+<p><code>Hash(1-2) = Hash(L1 || L2)</code></p>
+<p>Only the internal nodes on the frontier need to be stored in the contract. In this example, the left branch is retained on-chain while the <code>Hash(3-4)</code> branch is emitted for off-chain indexing.</p>
+<h3 id="frontier">Frontier</h3>
+<p>The frontier is the set of nodes the contract stores so it can efficiently update the tree as new leaves are added. Keeping this compact set on-chain reduces storage costs compared with persisting every leaf and every intermediate hash.</p>
+<h3 id="merkle-root">Merkle root</h3>
+<p>The Merkle root is stored on-chain and commits to the full tree. It is the cryptographic anchor that lets a verifier check whether off-chain data belongs to the committed structure.</p>
+<h2 id="structure">Structure</h2>
+<p><img class="post-img" loading="lazy" alt="Timber Merkle Tree showing on-chain frontier nodes and off-chain emitted nodes" src="../assets/images/timber-merkle-tree-frontier.png" /></p>
+<p>In this example:</p>
+<ul>
+<li><code>L1</code>, <code>L3</code>, <code>L4</code>, <code>Hash(3-4)</code>, and its underlying off-frontier nodes are emitted and indexed off-chain.</li>
+<li><code>L2</code>, the relevant on-chain hashes, and the Merkle root are retained by the contract.</li>
+<li>The on-chain root continues to commit to both the on-chain and off-chain branches.</li>
+</ul>
+<h2 id="proving-that-a-leaf-belongs-to-the-tree">Proving That a Leaf Belongs to the Tree</h2>
+<p>A Merkle proof lets someone prove that a leaf belongs to a known Merkle tree without revealing the entire dataset.</p>
+<p>Assume we want to prove that <code>L3</code> is part of the tree.</p>
+<h3 id="1-collect-proof-components">1. Collect proof components</h3>
+<p>The verifier needs:</p>
+<ul>
+<li>The hash of <code>L3</code>.</li>
+<li>The sibling hash <code>L4</code>.</li>
+<li>The sibling subtree hash <code>Hash(1-2)</code> from the on-chain frontier.</li>
+<li>The on-chain Merkle root to compare against the reconstructed result.</li>
+</ul>
+<h3 id="2-retrieve-off-chain-data">2. Retrieve off-chain data</h3>
+<p><code>L3</code>, <code>L4</code>, and <code>Hash(3-4)</code> are available from the events emitted when those nodes were added. An indexer or database such as MongoDB can retrieve this data.</p>
+<h3 id="3-reconstruct-the-branch">3. Reconstruct the branch</h3>
+<p>First compute the right-side internal node:</p>
+<p><code>Hash(3-4) = Hash(L3 || L4)</code></p>
+<p>Then combine it with the on-chain sibling subtree:</p>
+<p><code>Merkle Root = Hash(Hash(1-2) || Hash(3-4))</code></p>
+<h3 id="4-verify-the-root">4. Verify the root</h3>
+<p>Compare the reconstructed root with the root stored by the contract. If they match, <code>L3</code> belongs to the tree committed on-chain.</p>
+<p>The left/right ordering of each sibling is part of the proof: changing the order changes the hash and should cause verification to fail.</p>
+<h2 id="why-use-this-design">Why Use This Design?</h2>
+<h3 id="gas-efficiency">Gas efficiency</h3>
+<p>Storing only the frontier and root on-chain reduces storage writes and therefore gas costs.</p>
+<h3 id="scalability">Scalability</h3>
+<p>As the tree grows, the contract updates a limited on-chain state while off-chain services index emitted nodes. This is useful when the application needs to manage a large number of leaves.</p>
+<h3 id="verifiable-off-chain-data">Verifiable off-chain data</h3>
+<p>Even though many nodes live off-chain, they remain accountable to the root stored on-chain. A valid proof must still reconstruct that root.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>The Timber Merkle Tree is a practical pattern for applications that need both efficient on-chain state and verifiable off-chain data. By retaining the Merkle root and a compact frontier in the contract, while emitting the rest of the structure as events, it can lower storage costs without giving up cryptographic verification.</p>
   </article>
-  <footer class="site-footer">
-    <div>&copy; 2026 Ritik Agarwal</div>
-    <div><a href="../index.html">Home</a> · <a href="../blog.html">Notes</a></div>
-  </footer>
-</div>
+
+  <div class="post-footer">
+    <div class="post-tags" style="display:flex;flex-wrap:wrap;gap:5px"><span class="pill ghost">#cryptography</span><span class="pill ghost">#merkle-trees</span><span class="pill ghost">#data-structures</span><span class="pill ghost">#evm</span></div>
+    <a class="arrow-link" href="../blog.html"><span class="arrow">←</span> back to writing</a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <span class="foot-brand"><img class="pixel" src="../assets/img/bug.svg" alt="">© 2026 Ritik Agarwal · built on paper &amp; ink</span>
+  <nav aria-label="Footer">
+    <a href="../index.html">home</a>
+    <a href="../about.html">about</a>
+    <a href="../blog.html">writing</a>
+    <a href="../portfolio.html">audits</a>
+    <a href="../bookshelf.html">bookshelf</a>
+    <a href="../timeline.html">timeline</a>
+    <a href="../cv.html">cv</a>
+    <a href="../feed.xml">rss</a>
+  </nav>
+</footer>
+
+<script src="../assets/post-tools.js"></script>
+<script src="../assets/palette.js"></script>
+<script src="../assets/theme.js"></script>
 </body>
 </html>

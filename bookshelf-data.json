@@ -1,0 +1,187 @@
+[
+  {
+    "slug": "lost-in-the-middle",
+    "title": "Lost in the Middle: How Language Models Use Long Contexts",
+    "author": "Nelson F. Liu, Kevin Lin, John Hewitt, Ashwin Paranjape, Michele Bevilacqua, Fabio Petroni, Percy Liang",
+    "year": "2023",
+    "kind": "paper",
+    "badge": "",
+    "tags": [
+      "llm",
+      "long-context",
+      "evaluation"
+    ],
+    "tldr": "Shows that language models use long contexts unevenly: accuracy is highest when relevant information sits at the start or end of the input and drops sharply when it is buried in the middle — a U-shaped curve that persists even in models built for long context.",
+    "notes": [
+      "Worth keeping in mind when building retrieval or agent pipelines: stuffing more documents into the prompt can bury the thing you actually need. Re-rank, place key evidence near the edges, and test for position sensitivity."
+    ],
+    "source_url": "https://arxiv.org/abs/2307.03172v3",
+    "source_label": "read the original",
+    "external": true,
+    "category": {
+      "slug": "ai-ml",
+      "label": "ai & ml"
+    },
+    "date_added": "2026-12-17",
+    "reading_time": 35
+  },
+  {
+    "slug": "reading-papers",
+    "title": "How to Read Research Papers, in 5 Minutes",
+    "author": "Mason Wang",
+    "year": "2025",
+    "kind": "essay",
+    "badge": "Practical",
+    "tags": [
+      "research-methodology",
+      "learning"
+    ],
+    "tldr": "A rapid 3-pass framework (Intuition → Empirics → Details) to extract actionable takeaways from complex technical papers without drowning in mathematical formalism.",
+    "notes": [
+      "The three passes work best when you write down the paper's claim in one sentence after each pass. If the third pass changes that sentence, you were reading the wrong part first."
+    ],
+    "source_url": "https://masonjwang.com/writing/reading-research",
+    "source_label": "read the original",
+    "external": true,
+    "favorite": true,
+    "rating": 5,
+    "category": {
+      "slug": "research-craft",
+      "label": "research craft"
+    },
+    "date_added": "2026-12-17",
+    "reading_time": 5
+  },
+  {
+    "slug": "nvidia-sms",
+    "title": "A History of Nvidia Stream Multiprocessors",
+    "author": "Fabien Sanglard",
+    "year": "2020",
+    "kind": "essay",
+    "badge": "",
+    "tags": [
+      "gpu",
+      "cuda",
+      "computer-architecture"
+    ],
+    "tldr": "A walk through the evolution of Nvidia's Streaming Multiprocessor — from the unified Tesla SM (G80, 2006) through Fermi, Kepler, Maxwell, Pascal and Turing — and how each generation rebalanced cores, warps, clocks and memory bandwidth to keep pushing performance per watt.",
+    "notes": [
+      "Each generation shows a different lever: Tesla unified the pipeline, Fermi doubled execution resources, Kepler chased efficiency, Maxwell trimmed cores back to warp size, Pascal leaned on process shrinks, and Turing added Tensor and RT cores."
+    ],
+    "source_url": "https://fabiensanglard.net/cuda/",
+    "source_label": "read the original",
+    "external": true,
+    "favorite": true,
+    "category": {
+      "slug": "hardware-systems",
+      "label": "hardware & systems"
+    },
+    "date_added": "2026-12-17",
+    "reading_time": 20
+  },
+  {
+    "slug": "ethereum-yellow-paper",
+    "title": "Ethereum Yellow Paper",
+    "author": "Gavin Wood",
+    "year": "2014",
+    "kind": "paper",
+    "badge": "",
+    "tags": [
+      "ethereum",
+      "evm",
+      "specification"
+    ],
+    "tldr": "The formal specification of Ethereum — the EVM, world state, gas accounting, transaction execution and block validation written as precise mathematics. The reference you reach for when the docs (or a bug) run out of answers.",
+    "notes": [
+      "Treat it like a reference manual rather than a cover-to-cover read. Search for the specific opcode family or gas rule you're auditing, then follow the state transition equations around it."
+    ],
+    "source_url": "https://ethereum.github.io/yellowpaper/paper.pdf",
+    "source_label": "read the original",
+    "external": true,
+    "rating": 4,
+    "favorite": false,
+    "category": {
+      "slug": "ethereum-evm",
+      "label": "ethereum & evm"
+    },
+    "date_added": "2026-12-17",
+    "reading_time": 60
+  },
+  {
+    "slug": "chaos-theory",
+    "title": "Chaos Theory",
+    "author": "Tina Mai",
+    "year": "2024",
+    "kind": "essay",
+    "badge": "",
+    "category": {
+      "slug": "life-craft",
+      "label": "life & craft"
+    },
+    "tags": [
+      "luck",
+      "serendipity",
+      "tech"
+    ],
+    "tldr": "A personal essay on luck as a form of agency: the small accidents — a schedule change, a cold DM, posting work in public — that compound into careers, and why the point is to stay in the game long enough for the right kind of luck to find you.",
+    "notes": [],
+    "reading_time": 12,
+    "status": "reading",
+    "date_added": "2026-12-17",
+    "source_url": "https://tinabmai.com/writing/chaos-theory",
+    "source_label": "read the original",
+    "external": true
+  },
+  {
+    "slug": "sanskrit-token-efficiency",
+    "title": "Is Sanskrit the most token-efficient language? A quantitative study using GPT, Gemini, and SentencePiece",
+    "author": "Anshul Kumar",
+    "year": "2026",
+    "kind": "paper",
+    "badge": "",
+    "category": {
+      "slug": "ai-ml",
+      "label": "ai & ml"
+    },
+    "tags": [
+      "llm",
+      "tokenization",
+      "sanskrit",
+      "multilingual"
+    ],
+    "tldr": "Compares tokenizers across 701 parallel Bhagavad Gita verses in Sanskrit, English and Hindi: Sanskrit packs roughly 2× more meaning per token than English or Hindi under SentencePiece, and even current GPT and Gemini tokenizers still fail to capture its compactness — a real token-cost bias for non-English users.",
+    "notes": [],
+    "reading_time": 20,
+    "status": "reading",
+    "date_added": "2026-12-17",
+    "source_url": "https://arxiv.org/pdf/2601.06142",
+    "source_label": "read the original",
+    "external": true
+  },
+  {
+    "slug": "rfc-9420-mls",
+    "title": "The Messaging Layer Security (MLS) Protocol",
+    "author": "R. Barnes, B. Beurdouche, R. Robert, J. Millican, E. Omara, K. Cohn-Gordon",
+    "year": "2023",
+    "kind": "paper",
+    "badge": "",
+    "category": {
+      "slug": "protocols",
+      "label": "protocols & standards"
+    },
+    "tags": [
+      "mls",
+      "messaging",
+      "cryptography",
+      "e2ee"
+    ],
+    "tldr": "RFC 9420 standardises end-to-end encrypted group messaging: a tree-based ratchet gives asynchronous group key agreement with forward secrecy and post-compromise security, scaling to thousands of members without everyone needing to be online at once.",
+    "notes": [],
+    "reading_time": "2 hr read",
+    "status": "reading",
+    "date_added": "2026-12-17",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc9420.html",
+    "source_label": "read the original",
+    "external": true
+  }
+]

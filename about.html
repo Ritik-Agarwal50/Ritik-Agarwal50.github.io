@@ -2,283 +2,171 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{if(localStorage.getItem("ritik-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
   <title>About — Ritik Agarwal</title>
-  <meta name="description" content="About Ritik Agarwal — smart contract security researcher, audit methodology, background, and research philosophy.">
+  <meta name="description" content="About Ritik Agarwal — independent smart contract security researcher and systems engineer in Ahmedabad. Currently auditing DeFi protocols, building Shim, and digging into ML and AI security.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/main.css">
-  <style>
-
-:root {
-  --measure: 720px;
-}
-body {
-  margin: 0;
-  padding: 0;
-  background-color: #ffffff;
-  color: #1c1c1c;
-  font-family: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif;
-  font-size: 18px;
-  line-height: 1.68;
-  -webkit-font-smoothing: antialiased;
-}
-.container {
-  max-width: var(--measure);
-  margin: 0 auto;
-  padding: 48px 22px 80px 22px;
-}
-.site-header {
-  margin-bottom: 40px;
-  padding-bottom: 22px;
-  border-bottom: 1px solid #e2e2e2;
-}
-.site-title {
-  font-family: Charter, Georgia, serif;
-  font-size: 1.65rem;
-  font-weight: 700;
-  line-height: 1.25;
-  margin: 0 0 6px 0;
-  color: #1c1c1c;
-}
-.site-title a {
-  color: inherit;
-  text-decoration: none;
-}
-.site-subtitle {
-  font-family: Charter, Georgia, serif;
-  font-style: italic;
-  font-size: 0.98rem;
-  color: #4a4a4a;
-  margin: 0 0 16px 0;
-}
-.site-nav {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  font-size: 0.9rem;
-  margin-top: 14px;
-}
-.site-nav a {
-  color: #1c1c1c;
-  text-decoration: none;
-  margin-right: 8px;
-  padding-bottom: 2px;
-}
-.site-nav a:hover, .site-nav a.active {
-  color: #0b57d0;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.site-nav .nav-sep {
-  color: #6e6e6e;
-  margin-right: 8px;
-  user-select: none;
-}
-h1, h2, h3 {
-  font-family: Charter, Georgia, serif;
-  color: #1c1c1c;
-  line-height: 1.3;
-  font-weight: 700;
-}
-h1 { font-size: 1.5rem; margin: 36px 0 16px 0; }
-h2 { font-size: 1.25rem; margin: 36px 0 12px 0; padding-top: 8px; }
-h3 { font-size: 1.08rem; margin: 24px 0 8px 0; }
-p { margin: 0 0 18px 0; }
-a {
-  color: #0b57d0;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-}
-a:hover { color: #083c91; }
-ul, ol { margin: 0 0 20px 0; padding-left: 28px; }
-li { margin-bottom: 8px; }
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 24px 0;
-  font-size: 0.92rem;
-  line-height: 1.5;
-}
-th, td {
-  text-align: left;
-  padding: 10px 12px;
-  vertical-align: top;
-}
-th {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  font-weight: 600;
-  font-size: 0.82rem;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: #4a4a4a;
-  border-top: 1px solid #e2e2e2;
-  border-bottom: 2px solid #e2e2e2;
-}
-td { border-bottom: 1px solid #eeeeee; }
-tbody tr:last-child td { border-bottom: 1px solid #e2e2e2; }
-code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.86em;
-  background-color: #f5f6f8;
-  border: 1px solid #e1e4e8;
-  border-radius: 3px;
-  padding: 0.15em 0.35em;
-  color: #24292e;
-}
-pre {
-  background-color: #f5f6f8;
-  border: 1px solid #e1e4e8;
-  border-radius: 4px;
-  padding: 14px 16px;
-  overflow-x: auto;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.84rem;
-  line-height: 1.5;
-  margin: 20px 0;
-}
-.note-box {
-  background-color: #fafafa;
-  border-left: 3px solid #888888;
-  padding: 14px 18px;
-  margin: 22px 0;
-  font-size: 0.94rem;
-}
-.note-box p:last-child { margin-bottom: 0; }
-.essay-list { list-style: none; padding: 0; margin: 20px 0; }
-.essay-item { margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid #eeeeee; }
-.essay-item:last-child { border-bottom: none; }
-.essay-date {
-  font-family: ui-monospace, monospace;
-  font-size: 0.82rem;
-  color: #6e6e6e;
-  display: inline-block;
-  min-width: 110px;
-}
-.essay-title {
-  font-size: 1.05rem;
-  font-weight: 700;
-}
-.essay-abstract {
-  font-size: 0.92rem;
-  color: #4a4a4a;
-  margin: 6px 0 0 0;
-  line-height: 1.55;
-}
-.timeline-entry {
-  margin-bottom: 30px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid #eeeeee;
-}
-.timeline-entry:last-child { border-bottom: none; }
-.timeline-year {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: #6e6e6e;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 4px;
-}
-.timeline-heading {
-  font-size: 1.15rem;
-  font-weight: 700;
-  margin: 0 0 8px 0;
-}
-.site-footer {
-  margin-top: 60px;
-  padding-top: 24px;
-  border-top: 1px solid #e2e2e2;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  font-size: 0.85rem;
-  color: #6e6e6e;
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.site-footer a { color: #4a4a4a; text-decoration: none; }
-.site-footer a:hover { text-decoration: underline; }
-@media (max-width: 640px) {
-  html { font-size: 17px; }
-  .container { padding: 30px 16px 60px 16px; }
-  .essay-date { display: block; margin-bottom: 2px; }
-  table { display: block; overflow-x: auto; }
-}
-
-  </style>
+  <link rel="canonical" href="https://ritik-agarwal50.github.io/about.html">
+  <meta name="theme-color" content="#efe9dc">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ritik Agarwal">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="About">
+  <meta property="og:description" content="About Ritik Agarwal — independent smart contract security researcher and systems engineer in Ahmedabad. Currently auditing DeFi protocols, building Shim, and digging into ML and AI security.">
+  <meta property="og:url" content="https://ritik-agarwal50.github.io/about.html">
+  <meta property="og:image" content="https://ritik-agarwal50.github.io/assets/img/og/og-about.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="About — Ritik Agarwal">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="About">
+  <meta name="twitter:description" content="About Ritik Agarwal — independent smart contract security researcher and systems engineer in Ahmedabad. Currently auditing DeFi protocols, building Shim, and digging into ML and AI security.">
+  <meta name="twitter:image" content="https://ritik-agarwal50.github.io/assets/img/og/og-about.png">
+  <link rel="alternate" type="application/rss+xml" title="Ritik Agarwal — Writing" href="https://ritik-agarwal50.github.io/feed.xml">
 </head>
 <body>
 
-<div class="container">
-
-  <header class="site-header">
-    <div class="site-title"><a href="index.html">Ritik Agarwal</a></div>
-    <div class="site-subtitle">Smart contract security researcher &amp; security engineer</div>
-    <nav class="site-nav">
-      <a href="index.html">Home</a> <span class="nav-sep">·</span> <a href="portfolio.html">Audits & Findings</a> <span class="nav-sep">·</span> <a href="timeline.html">Timeline</a> <span class="nav-sep">·</span> <a href="blog.html">Writing & Notes</a> <span class="nav-sep">·</span> <a href="about.html" class="active">About</a> <span class="nav-sep">·</span> <a href="cv.html">CV</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><img class="pixel" src="assets/img/star.svg" alt="">ritik<span class="brand-dot">.</span>a.</a>
+    <nav class="topnav" aria-label="Main">
+      <a href="about.html" class="active" aria-current="page">about</a>
+      <a href="blog.html">writing</a>
+      <a href="portfolio.html">audits</a>
+      <a href="bookshelf.html">bookshelf</a>
+      <a href="timeline.html">timeline</a>
+      <a href="cv.html">cv</a>
     </nav>
-  </header>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="switch to dark mode" aria-pressed="false">
+      <img class="pixel icon-sun" src="assets/img/sun.svg" alt="">
+      <img class="pixel icon-moon" src="assets/img/moon.svg" alt="">
+    </button>
+    <a class="bug-link" href="bookshelf.html" aria-label="Visit the bookshelf" title="currently reading">
+      <img class="pixel" src="assets/img/bug.svg" alt="">
+    </a>
+  </div>
+</header>
 
-  <main>
-    <h1>About Ritik Agarwal</h1>
+<div class="page about-wrap">
+  <main id="main-content">
+    <header class="page-head about-head">
+      <div class="page-art">
+        <div class="art-wrap"><img class="pixel" src="assets/img/terminal.svg" alt="Pixel-art terminal" width="136" height="136"></div>
+      </div>
+      <div>
+        <div class="kicker">about me</div>
+        <h1>the human behind the <em>bugs</em>.</h1>
+        <p class="lede">Independent smart contract security researcher &amp; systems engineer based in Ahmedabad, India.</p>
+      </div>
+    </header>
 
-    <p>
-      I am an independent smart contract security researcher and security engineer based in Ahmedabad, India. I specialize in identifying high-severity business-logic vulnerabilities, invariant violations, and EVM execution edge cases in decentralized protocols.
-    </p>
+    <section class="photo-block" aria-label="Snapshots of Ritik">
+      <div class="photo-grid">
+        <figure class="snap">
+          <img src="assets/images/about/ritik-2.jpg" alt="Ritik Agarwal in a blue kurta, standing outdoors at night" width="720" height="720">
+        </figure>
+        <figure class="snap">
+          <img src="assets/images/about/ritik-1.jpg" alt="Ritik coding on a laptop at a desk" width="720" height="720">
+        </figure>
+        <figure class="snap">
+          <img src="assets/images/about/ritik-4.jpg" alt="Ritik Agarwal, candid portrait in a brown polo shirt" width="720" height="720">
+        </figure>
+        <figure class="snap">
+          <img src="assets/images/about/ritik-3.jpg" alt="An outdoor basketball court with a hoop at dusk" width="720" height="720">
+        </figure>
+      </div>
+    </section>
 
-    <h2>Background &amp; Philosophy</h2>
-    <p>
-      My engineering background started in general software development and hackathons before shifting to EVM internals. Rather than viewing smart contracts as static text to run through automated scanners, I view them as state machines where discrete state transitions, precision rounding, and reentrancy execution sequences can lead to catastrophic insolvency.
-    </p>
-    <p>
-      I realized early on that writing functional code is only half the engineering challenge; rigorously proving that code cannot be forced into invalid economic states is where the real depth lies. This realization prompted my transition from application development to deep offensive security research and formal invariant testing.
-    </p>
+    <hr class="rule">
 
-    <h2>Audit Methodology</h2>
-    <ol>
-      <li>
-        <strong>Invariant Mapping &amp; Intent Modeling:</strong> Before looking for bugs, I study the protocol's mathematical architecture. What are the core invariant properties? Can total borrowed assets ever exceed supplied liquidity? Can exchange rates ever decrease? What state assumptions does the contract rely on?
-      </li>
-      <li>
-        <strong>Adversarial Threat Modeling:</strong> I systematically interrogate state transitions: flash loans, oracle latency, unexpected token behaviors (fee-on-transfer, rebasing, ERC-777 callbacks), integer truncation across casting boundaries, and transaction ordering dependencies.
-      </li>
-      <li>
-        <strong>Deterministic Proof-of-Concept (PoC):</strong> Speculative vulnerability reports provide little value. Every high or medium vulnerability I document is paired with a reproducible Foundry test suite that mathematically validates the exploit path, calculates exact capital loss, and validates the mitigation.
-      </li>
-    </ol>
+    <!-- currently -->
+    <section class="about-chapter" id="currently">
+      <div class="section-kicker">currently</div>
+      <h2 class="about-h2">hello! i'm ritik — i break smart contracts for a living, and build tools so they break less.</h2>
+      <p class="about-copy">I'm an independent smart contract security researcher and systems engineer based in Ahmedabad. Most of my time goes into reading DeFi protocols like state machines: mapping their invariants, then hunting for the state transitions that break them — rounding, casting, oracle lag, liquidation math, the quiet bugs that drain a vault.</p>
+      <p class="about-copy">I also co-founded <a class="ext" href="https://github.com/Ritik-Agarwal50/Shim" target="_blank" rel="noopener">Shim</a>, a Go security proxy for package managers that stops malicious install hooks before they run. These days I'm digging into ML and AI security, and I'm looking for research assistant and research fellowship roles where I can go deeper.</p>
+      <p class="status"><i></i>open to security engineering, research fellowships &amp; audits</p>
+    </section>
 
-    <h2>Technical Stack</h2>
-    <ul>
-      <li><strong>Languages:</strong> Solidity (v0.8.x), Go (Golang), Python, JavaScript / TypeScript.</li>
-      <li><strong>Security &amp; Testing Frameworks:</strong> Foundry (Forge, Cast, Anvil), Slither, Echidna, Hardhat.</li>
-      <li><strong>Core Protocols &amp; Domains:</strong> AMMs (Uniswap v2/v3/v4), ERC-4626 Tokenized Vaults, Money Markets / Lending (Compound/Aave models), Account Abstraction (ERC-4337), Software Supply-Chain Security.</li>
-      <li><strong>Cryptography:</strong> Merkle Trees, ZK Circuit Arithmetization (R1CS), Polynomial Commitments.</li>
-    </ul>
+    <hr class="rule">
 
-    <h2>Contact</h2>
-    <p>
-      Whether you are preparing for a mainnet launch, need an independent security audit, or want to discuss zero-knowledge research, feel free to reach out:
-    </p>
-    <ul>
-      <li><strong>Email:</strong> <a href="mailto:ritikagarwal570@gmail.com">ritikagarwal570@gmail.com</a></li>
-      <li><strong>GitHub:</strong> <a href="https://github.com/Ritik-Agarwal50" target="_blank" rel="noopener">github.com/Ritik-Agarwal50</a></li>
-      <li><strong>Twitter / X:</strong> <a href="https://x.com/RitikkAgarwalll" target="_blank" rel="noopener">@RitikkAgarwalll</a></li>
-      <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/ritik-agarwal-bb0934182" target="_blank" rel="noopener">linkedin.com/in/ritik-agarwal-bb0934182</a></li>
-      <li><strong>Resume:</strong> <a href="asset/Ritik_Resume.pdf" target="_blank" rel="noopener">Download PDF</a></li>
-    </ul>
-  </main>
+    <!-- occasionally -->
+    <section class="about-chapter" id="occasionally">
+      <div class="section-kicker">occasionally</div>
+      <h2 class="about-h2">away from the terminal.</h2>
+      <p class="about-copy">To keep myself happy, I play games and watch Dota 2 — I love that game so much. <em class="dota-cheer">ceeeeeeeeebbbbbbb!</em></p>
+    </section>
 
-  <footer class="site-footer">
-    <div>&copy; 2026 Ritik Agarwal · Independent Security Researcher</div>
-    <div>
-      <a href="index.html">Home</a> · 
-      <a href="portfolio.html">Audits</a> · 
-      <a href="timeline.html">Timeline</a> · 
-      <a href="blog.html">Notes</a> · 
-      <a href="about.html">About</a> · 
-      <a href="cv.html">CV</a>
+    <hr class="rule">
+
+    <!-- my journey -->
+    <section class="about-chapter" id="journey">
+      <div class="section-kicker">my journey</div>
+      <h2 class="about-h2">the road so far.</h2>
+      <div class="hist">
+        <div class="hist-row">
+          <div class="hist-when">2025 — now</div>
+          <div>
+            <h3>Independent smart contract security researcher</h3>
+            <p>18 validated findings across 8 public audits — including 3rd of 723 on Cantina's Kuru Protocol — along with private reviews under NDA and a growing pile of Foundry proofs-of-concept.</p>
+          </div>
+        </div>
+        <div class="hist-row">
+          <div class="hist-when">2025 — 2026</div>
+          <div>
+            <h3>Co-founder &amp; security engineer, Shim</h3>
+            <p>Built a Go security proxy for npm, pnpm and yarn that intercepts install lifecycle hooks and blocks software supply-chain attacks before arbitrary scripts execute.</p>
+          </div>
+        </div>
+        <div class="hist-row">
+          <div class="hist-when">2023</div>
+          <div>
+            <h3>Hackathons &amp; first protocols</h3>
+            <p>Won Cyber Shadez with <em>Sandesh</em>, a decentralised encrypted messenger; took the Polygon track at DU Hacks with <em>Save Tiger</em>, an ERC-721 conservation DApp; and built an ERC-4337 account-abstraction wallet. My first contracts went up on Ethereum's Ropsten testnet in 2022.</p>
+          </div>
+        </div>
+        <div class="hist-row">
+          <div class="hist-when">2020 — 2021</div>
+          <div>
+            <h3>First lines of code</h3>
+            <p>At 17, started programming with Python and built <em>ANA</em>, a desktop voice-command assistant. Entered GLS University for a BCA (graduated with 84%), then moved to Jain University for an MCA in 2024.</p>
+          </div>
+        </div>
+      </div>
+      <a class="arrow-link" href="timeline.html">the longer timeline <span class="arrow">→</span></a>
+    </section>
+
+    <div class="about-links">
+      <a href="assets/files/Ritik_Agarwal_Resume.pdf" target="_blank" rel="noopener">CV</a>
+      <span class="dot">·</span>
+      <a href="https://github.com/Ritik-Agarwal50" target="_blank" rel="noopener">GitHub</a>
+      <span class="dot">·</span>
+      <a href="https://x.com/RitikkAgarwalll" target="_blank" rel="noopener">X</a>
+      <span class="dot">·</span>
+      <a href="https://www.linkedin.com/in/ritik-agarwal-bb0934182" target="_blank" rel="noopener">LinkedIn</a>
+      <span class="dot">·</span>
+      <a href="mailto:ritikagarwal570@gmail.com">Email</a>
     </div>
-  </footer>
-
+  </main>
 </div>
 
+<footer class="site-footer">
+  <span class="foot-brand"><img class="pixel" src="assets/img/bug.svg" alt="">© 2026 Ritik Agarwal · built on paper &amp; ink</span>
+  <nav aria-label="Footer">
+    <a href="index.html">home</a>
+    <a href="blog.html">writing</a>
+    <a href="portfolio.html">audits</a>
+    <a href="bookshelf.html">bookshelf</a>
+    <a href="timeline.html">timeline</a>
+    <a href="cv.html">cv</a>
+    <a href="mailto:ritikagarwal570@gmail.com">email</a>
+    <a href="feed.xml">rss</a>
+  </nav>
+</footer>
+
+<script src="assets/palette.js"></script>
+<script src="assets/theme.js"></script>
 </body>
 </html>

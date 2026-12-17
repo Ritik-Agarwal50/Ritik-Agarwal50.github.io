@@ -2,272 +2,253 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ritik Agarwal</title>
-  <meta name="description" content="Personal notebook and security research portfolio of Ritik Agarwal.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{if(localStorage.getItem("ritik-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+  <title>Ritik Agarwal — smart contract security researcher</title>
+  <meta name="description" content="Personal notebook of Ritik Agarwal, an independent smart contract security researcher and systems engineer working on DeFi invariants, EVM edge cases and zero-knowledge cryptography.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/main.css">
-  <style>
-
-:root {
-  --measure: 680px;
-}
-body {
-  margin: 0;
-  padding: 0;
-  background-color: #fdfdfd;
-  color: #111111;
-  font-family: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif;
-  font-size: 18px;
-  line-height: 1.68;
-  -webkit-font-smoothing: antialiased;
-}
-.container {
-  max-width: var(--measure);
-  margin: 0 auto;
-  padding: 48px 22px 76px 22px;
-}
-.site-header {
-  margin-bottom: 34px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid #e6e6e6;
-}
-.site-title {
-  font-family: Charter, Georgia, serif;
-  font-size: 1.65rem;
-  font-weight: 700;
-  line-height: 1.25;
-  margin: 0 0 4px 0;
-  color: #111111;
-}
-.site-title a {
-  color: inherit;
-  text-decoration: none;
-}
-.site-subtitle {
-  font-family: Charter, Georgia, serif;
-  font-style: italic;
-  font-size: 0.96rem;
-  color: #444444;
-  margin: 0 0 14px 0;
-}
-.site-nav {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  font-size: 0.88rem;
-  margin-top: 10px;
-}
-.site-nav a {
-  color: #111111;
-  text-decoration: none;
-  margin-right: 8px;
-  padding-bottom: 2px;
-}
-.site-nav a:hover, .site-nav a.active {
-  color: #0b57d0;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.site-nav .nav-sep {
-  color: #888888;
-  margin-right: 8px;
-  user-select: none;
-}
-h2 {
-  font-family: Charter, Georgia, serif;
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #111111;
-  margin: 36px 0 12px 0;
-  padding-top: 6px;
-}
-p { margin: 0 0 16px 0; }
-a {
-  color: #0b57d0;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-}
-a:hover { color: #083c91; }
-ul, ol { margin: 0 0 18px 0; padding-left: 24px; }
-li { margin-bottom: 10px; }
-code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.86em;
-  background-color: #f5f6f8;
-  border: 1px solid #e1e4e8;
-  border-radius: 3px;
-  padding: 0.12em 0.32em;
-}
-
-.intro-links {
-  margin: 14px 0 28px 0;
-  font-size: 0.92rem;
-}
-
-.essay-list {
-  list-style: none;
-  padding: 0;
-  margin: 16px 0;
-}
-.essay-item {
-  margin-bottom: 18px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid #eeeeee;
-}
-.essay-item:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
-  margin-bottom: 0;
-}
-.essay-date {
-  font-family: ui-monospace, monospace;
-  font-size: 0.8rem;
-  color: #666666;
-  display: inline-block;
-  min-width: 105px;
-}
-.essay-title {
-  font-size: 1.04rem;
-  font-weight: 700;
-}
-.essay-abstract {
-  font-size: 0.92rem;
-  color: #444444;
-  margin: 5px 0 0 0;
-  line-height: 1.55;
-}
-.site-footer {
-  margin-top: 50px;
-  padding-top: 22px;
-  border-top: 1px solid #e6e6e6;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  font-size: 0.84rem;
-  color: #666666;
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.site-footer a { color: #444444; text-decoration: none; }
-.site-footer a:hover { text-decoration: underline; }
-@media (max-width: 640px) {
-  html { font-size: 17px; }
-  .container { padding: 30px 16px 54px 16px; }
-  .essay-date { display: block; margin-bottom: 2px; }
-}
-
-  </style>
+  <link rel="canonical" href="https://ritik-agarwal50.github.io/">
+  <meta name="theme-color" content="#efe9dc">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ritik Agarwal">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Ritik Agarwal — smart contract security researcher">
+  <meta property="og:description" content="Personal notebook of Ritik Agarwal, an independent smart contract security researcher and systems engineer working on DeFi invariants, EVM edge cases and zero-knowledge cryptography.">
+  <meta property="og:url" content="https://ritik-agarwal50.github.io/">
+  <meta property="og:image" content="https://ritik-agarwal50.github.io/assets/img/og/og-home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ritik Agarwal — smart contract security researcher — Ritik Agarwal">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ritik Agarwal — smart contract security researcher">
+  <meta name="twitter:description" content="Personal notebook of Ritik Agarwal, an independent smart contract security researcher and systems engineer working on DeFi invariants, EVM edge cases and zero-knowledge cryptography.">
+  <meta name="twitter:image" content="https://ritik-agarwal50.github.io/assets/img/og/og-home.png">
+  <link rel="alternate" type="application/rss+xml" title="Ritik Agarwal — Writing" href="https://ritik-agarwal50.github.io/feed.xml">
 </head>
 <body>
 
-<div class="container">
-
-  <header class="site-header">
-    <div class="site-title"><a href="index.html">Ritik Agarwal</a></div>
-    <div class="site-subtitle">Smart contract security researcher &amp; security engineer</div>
-    <nav class="site-nav">
-      <a href="index.html" class="active">Home</a> <span class="nav-sep">·</span> 
-      <a href="portfolio.html">Audits &amp; Findings</a> <span class="nav-sep">·</span> 
-      <a href="timeline.html">Timeline</a> <span class="nav-sep">·</span> 
-      <a href="blog.html">Writing &amp; Notes</a> <span class="nav-sep">·</span> 
-      <a href="bookshelf.html">Bookshelf</a> <span class="nav-sep">·</span> 
-      <a href="cv.html">CV</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><img class="pixel" src="assets/img/star.svg" alt="">ritik<span class="brand-dot">.</span>a.</a>
+    <nav class="topnav" aria-label="Main">
+      <a href="about.html">about</a>
+      <a href="blog.html">writing</a>
+      <a href="portfolio.html">audits</a>
+      <a href="bookshelf.html">bookshelf</a>
+      <a href="timeline.html">timeline</a>
+      <a href="cv.html">cv</a>
     </nav>
-  </header>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="switch to dark mode" aria-pressed="false">
+      <img class="pixel icon-sun" src="assets/img/sun.svg" alt="">
+      <img class="pixel icon-moon" src="assets/img/moon.svg" alt="">
+    </button>
+    <a class="bug-link" href="bookshelf.html" aria-label="Currently reading — visit the bookshelf" title="currently reading">
+      <img class="pixel" src="assets/img/bug.svg" alt="">
+    </a>
+  </div>
+</header>
 
-  <main>
-    <p>
-      I am an independent smart contract security researcher and systems engineer based in Ahmedabad, India. I focus on breaking and securing decentralized protocols — analyzing complex DeFi architectures, uncovering subtle invariant violations, and modeling adversarial edge cases across the EVM.
-    </p>
-    <p>
-      Alongside competitive audits and private security engagements, I build developer security tooling in Go — including <a href="https://github.com/Ritik-Agarwal50/Shim" target="_blank" rel="noopener">Shim</a>, an open-source security proxy protecting package managers — and actively research zero-knowledge proofs and machine learning.
-    </p>
-    <p class="intro-links">
-      <a href="mailto:ritikagarwal570@gmail.com">ritikagarwal570@gmail.com</a> · 
-      <a href="https://github.com/Ritik-Agarwal50" target="_blank" rel="noopener">GitHub</a> · 
-      <a href="https://x.com/RitikkAgarwalll" target="_blank" rel="noopener">Twitter / X</a> · 
-      <a href="https://www.linkedin.com/in/ritik-agarwal-bb0934182" target="_blank" rel="noopener">LinkedIn</a> · 
-      <a href="asset/Ritik_Resume.pdf" target="_blank" rel="noopener">Resume PDF</a>
-    </p>
+<div class="page">
+  <main id="main-content" class="arrive">
+    <h1 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Ritik Agarwal</h1>
 
-    <h2>Selected Work</h2>
-    <ul>
-      <li>
-        <strong><a href="https://github.com/Ritik-Agarwal50/security-portfolio/tree/main/Kuru" target="_blank" rel="noopener">Cantina — Kuru Protocol</a>:</strong> Placed 3rd of 723 security researchers worldwide. Identified 4 validated vulnerabilities in an on-chain CLOB exchange, margin trading engine, and multi-asset vaults (<a href="https://github.com/Ritik-Agarwal50/security-portfolio/tree/main/Kuru" target="_blank" rel="noopener">Report</a>).
-      </li>
-      <li>
-        <strong><a href="https://github.com/Ritik-Agarwal50/security-portfolio/tree/main/Ammplify" target="_blank" rel="noopener">Sherlock — Ammplify</a>:</strong> 19th place finish. Validated an edge case in Uniswap v4 liquidity amplification hook math (<a href="https://github.com/Ritik-Agarwal50/security-portfolio/tree/main/Ammplify" target="_blank" rel="noopener">Report</a>).
-      </li>
-      <li>
-        <strong><a href="https://github.com/Ritik-Agarwal50/Shim" target="_blank" rel="noopener">Shim</a>:</strong> Co-founder and security engineer. A Go-based security proxy for <code>npm</code>, <code>pnpm</code>, and <code>yarn</code> that intercepts lifecycle hooks and blocks software supply-chain attacks before execution.
-      </li>
-      <li>
-        <strong>Uniswap v4 Take-Profit Hooks:</strong> Custom v4 pool hooks automating on-chain limit orders on tick boundary crossings. Built and tested with Foundry and Solidity v0.8.26.
-      </li>
-      <li>
-        <strong>Competitive Audit Portfolio:</strong> 18 validated findings across 8 public competitions (Sherlock, Cantina, CodeHawks, Guardian). <a href="portfolio.html">View complete catalog of findings &rarr;</a>
-      </li>
-    </ul>
+    <!-- 01 — about -->
+    <section class="chapter" id="about">
+      <div class="chapter-art">
+        <div class="art-wrap"><img class="pixel" src="assets/img/terminal.svg" alt="Pixel-art terminal illustration" width="168" height="168"></div>
+      </div>
+      <div class="chapter-body">
+        <div class="chapter-num">01</div>
+        <h2 class="chapter-title">hey! i'm <em>ritik</em>.</h2>
+        <p>Independent smart contract security researcher &amp; systems engineer based in Ahmedabad. I audit DeFi protocols for broken invariants, EVM edge cases and lending math — the kind of bugs that quietly drain a vault.</p>
+        <p>I also co-founded <a class="ext" href="https://github.com/Ritik-Agarwal50/Shim" target="_blank" rel="noopener">Shim</a>, a Go security proxy for package managers, and I'm currently digging into ML and AI security.</p>
+        <p class="status"><i></i>open to security engineering, research fellowships &amp; audits</p>
+        <p class="meta">ahmedabad, india <span class="dot">⋅</span> <a href="assets/files/Ritik_Agarwal_Resume.pdf" target="_blank" rel="noopener">résumé</a> <span class="dot">⋅</span> <a href="https://github.com/Ritik-Agarwal50" target="_blank" rel="noopener">github</a></p>
+        <a class="arrow-link" href="about.html">more about me <span class="arrow">→</span></a>
+      </div>
+    </section>
 
-    <h2>Recent Writing</h2>
-    <ul class="essay-list">
-      <li class="essay-item">
-        <span class="essay-date">2026-09-15</span>
-        <a href="posts/notional-finance-exploit.html" class="essay-title">The Debt That Became Zero: Inside the Notional Finance Exploit</a>
-        <div class="essay-abstract">
-          On September 4, 2026, Notional Finance was attacked for approximately $1.73 million. A root-cause analysis of how an unsafe integer cast in <code>ExchangeRate._convertToETH()</code> collapsed negative fCash debt balances into positive collateral.
+    <hr class="rule">
+
+    <!-- 02 — writing -->
+    <section class="chapter" id="writing">
+      <div class="chapter-art">
+        <div class="art-wrap"><img class="pixel" src="assets/img/books.svg" alt="Pixel-art stack of books" width="168" height="168"></div>
+      </div>
+      <div class="chapter-body">
+        <div class="chapter-num">02</div>
+        <h2 class="chapter-title">i write about what i <em>break</em>.</h2>
+        <p class="meta">exploit autopsies <span class="dot">⋅</span> threat intel <span class="dot">⋅</span> cryptography</p>
+        <div class="post-grid">
+          <a class="post-card" href="posts/fake-recruiter-captcha-real-command.html">
+            <img class="pixel" src="assets/img/mail.svg" alt="">
+            <time datetime="2026-11-14">11.14.26</time>
+            <span class="post-card-title">Fake Recruiter, Fake CAPTCHA</span>
+          </a>
+          <a class="post-card" href="posts/notional-finance-exploit.html">
+            <img class="pixel" src="assets/img/skull.svg" alt="">
+            <time datetime="2026-09-15">09.15.26</time>
+            <span class="post-card-title">The Debt That Became Zero</span>
+          </a>
+          <a class="post-card" href="posts/timber-merkle-tree.html">
+            <img class="pixel" src="assets/img/tree.svg" alt="">
+            <time datetime="2026-09-04">09.04.26</time>
+            <span class="post-card-title">Timber Merkle Tree</span>
+          </a>
         </div>
-      </li>
+        <a class="arrow-link" href="blog.html">all 5 pieces <span class="arrow">→</span></a>
+      </div>
+    </section>
 
-      <li class="essay-item">
-        <span class="essay-date">2026-09-04</span>
-        <a href="posts/timber-merkle-tree.html" class="essay-title">Timber Merkle Tree: Cryptographic Proofs &amp; On-Chain Verification</a>
-        <div class="essay-abstract">
-          A technical examination of incremental Merkle tree algorithms, frontier node tracking, and gas-efficient cryptographic membership proofs on the Ethereum Virtual Machine.
+    <hr class="rule">
+
+    <!-- 03 — audits & builds -->
+    <section class="chapter" id="audits">
+      <div class="chapter-art">
+        <div class="art-wrap"><img class="pixel" src="assets/img/bug.svg" alt="Pixel-art beetle illustration" width="168" height="168"></div>
+      </div>
+      <div class="chapter-body">
+        <div class="chapter-num">03</div>
+        <h2 class="chapter-title">selected <em>audits</em> &amp; builds:</h2>
+        <p class="meta">competitive audits <span class="dot">⋅</span> private reviews <span class="dot">⋅</span> security tooling</p>
+        <div class="row-list">
+          <a class="row" href="portfolio.html?audit=kuru">
+            <span class="row-icon"><img class="pixel" src="assets/img/orderbook.svg" alt=""></span>
+            <span class="row-type audit">audit</span>
+            <span class="row-title">Cantina — Kuru Protocol</span>
+            <span class="row-desc">3rd place · 4 validated findings</span>
+          </a>
+          <a class="row" href="portfolio.html?audit=ammplify">
+            <span class="row-icon"><img class="pixel" src="assets/img/drop.svg" alt=""></span>
+            <span class="row-type audit">audit</span>
+            <span class="row-title">Sherlock — Ammplify</span>
+            <span class="row-desc">19th place · 1 finding</span>
+          </a>
+          <a class="row" href="https://github.com/Ritik-Agarwal50/Shim" target="_blank" rel="noopener">
+            <span class="row-icon"><img class="pixel" src="assets/img/shield.svg" alt=""></span>
+            <span class="row-type build">build</span>
+            <span class="row-title">Shim</span>
+            <span class="row-desc">Go proxy · npm / pnpm / yarn</span>
+          </a>
         </div>
-      </li>
-    </ul>
-    <p style="font-size: 0.92rem; margin-top: -4px;">
-      <a href="blog.html">Browse all writing &amp; notes &rarr;</a>
-    </p>
+        <a class="arrow-link" href="portfolio.html">all 18 findings <span class="arrow">→</span></a>
+      </div>
+    </section>
 
-    <h2>Notebook Index</h2>
-    <p>
-      This site serves as an open working notebook across my security research, audits, essays, and systems work:
-    </p>
-    <ul>
-      <li><a href="portfolio.html"><strong>Security Audits &amp; Validated Findings</strong></a> — Complete catalog of 18+ findings, competition placements, and scopes.</li>
-      <li><a href="timeline.html"><strong>Timeline &amp; Research Log</strong></a> — Chronological record of my path from software development to competitive security and ML study.</li>
-      <li><a href="blog.html"><strong>Writing &amp; Notes</strong></a> — Technical essays and exploit analyses.</li>
-      <li><a href="bookshelf.html"><strong>Bookshelf &amp; Reading Log</strong></a> — Living database of research papers, books, and cryptographic notes.</li>
-      <li><a href="cv.html"><strong>Curriculum Vitae</strong></a> — Formal resume (<a href="asset/Ritik_Resume.pdf" target="_blank" rel="noopener">Download PDF</a>).</li>
-    </ul>
+    <hr class="rule">
 
-    <h2>Contact</h2>
-    <p>
-      Available for independent smart contract security reviews, invariant testing, and ML research discussions:
-    </p>
-    <p>
-      <a href="mailto:ritikagarwal570@gmail.com">ritikagarwal570@gmail.com</a> · 
-      <a href="https://github.com/Ritik-Agarwal50" target="_blank" rel="noopener">GitHub</a> · 
-      <a href="https://x.com/RitikkAgarwalll" target="_blank" rel="noopener">Twitter / X</a> · 
-      <a href="https://www.linkedin.com/in/ritik-agarwal-bb0934182" target="_blank" rel="noopener">LinkedIn</a> · 
-      <a href="asset/Ritik_Resume.pdf" target="_blank" rel="noopener">Resume PDF</a>
-    </p>
+    <!-- 04 — bookshelf -->
+    <section class="chapter" id="bookshelf">
+      <div class="chapter-art">
+        <div class="art-wrap"><img class="pixel" src="assets/img/shelf.svg" alt="Pixel-art bookshelf illustration" width="168" height="168"></div>
+      </div>
+      <div class="chapter-body">
+        <div class="chapter-num">04</div>
+        <h2 class="chapter-title">and here's my <em>bookshelf</em>.</h2>
+        <p>Notes, TL;DRs and takeaways on what I'm reading — from security papers and protocol post-mortems to essays on how to read research.</p>
+        <p class="meta">papers <span class="dot">⋅</span> books <span class="dot">⋅</span> essays</p>
+        <div class="shelf-mini">
+          <div class="shelf-mini-row">
+            <img class="pixel mini-icon" src="assets/img/orderbook.svg" alt="">
+            <a class="mini-title" href="bookshelf/ethereum-yellow-paper.html">Ethereum Yellow Paper</a>
+            <span class="pill-row">
+              <a class="pill c-sky" href="bookshelf.html?c=ethereum-evm">ethereum &amp; evm</a>
+              <a class="pill ghost" href="bookshelf.html?q=evm">evm</a>
+            </span>
+          </div>          <div class="shelf-mini-row">
+            <img class="pixel mini-icon" src="assets/img/chip.svg" alt="">
+            <a class="mini-title" href="bookshelf/lost-in-the-middle.html">Lost in the Middle: How Language Models Use Long Contexts</a>
+            <span class="pill-row">
+              <a class="pill c-plum" href="bookshelf.html?c=ai-ml">ai &amp; ml</a>
+              <a class="pill ghost" href="bookshelf.html?q=llm">llm</a>
+            </span>
+          </div>
+          <div class="shelf-mini-row">
+            <img class="pixel mini-icon" src="assets/img/chip.svg" alt="">
+            <a class="mini-title" href="bookshelf/nvidia-sms.html">A History of Nvidia Stream Multiprocessors</a>
+            <span class="pill-row">
+              <a class="pill c-sage" href="bookshelf.html?c=hardware-systems">hardware &amp; systems</a>
+              <a class="pill ghost" href="bookshelf.html?q=gpu">gpu</a>
+            </span>
+          </div>
+          <div class="shelf-mini-row">
+            <img class="pixel mini-icon" src="assets/img/books.svg" alt="">
+            <a class="mini-title" href="bookshelf/reading-papers.html">How to Read Research Papers, in 5 Minutes</a>
+            <span class="pill-row">
+              <a class="pill c-rose" href="bookshelf.html?c=research-craft">research craft</a>
+              <a class="pill ghost" href="bookshelf.html?q=research-methodology">methodology</a>
+            </span>
+          </div>
+        </div>
+        <a class="arrow-link" href="bookshelf.html">browse the bookshelf <span class="arrow">→</span></a>
+      </div>
+    </section>
+
+    <hr class="rule">
+
+    <!-- 05 — contact -->
+    <section class="chapter" id="contact">
+      <div class="chapter-art">
+        <div class="art-wrap"><img class="pixel" src="assets/img/mail.svg" alt="Pixel-art envelope illustration" width="168" height="168"></div>
+      </div>
+      <div class="chapter-body">
+        <div class="chapter-num">05</div>
+        <h2 class="chapter-title">please <em>say hi!</em></h2>
+        <p>I read every message that lands in my inbox. I'm quickest to reply when you tell me what you're working on, what's broken, and what you've tried so far.</p>
+        <p>Asking for an audit, a research role, or a favour? Five minutes with <a class="ext" href="https://sriramk.com/coldemail" target="_blank" rel="noopener">this cold email advice</a> goes a long way — a clear ask gets a much better answer.</p>
+        <p class="contact-line"><button class="contact-addr contact-copy" type="button" data-copy="ritikagarwal570@gmail.com" title="click to copy email" aria-label="Copy email address ritikagarwal570@gmail.com">ritikagarwal570 [at] gmail [dot] com</button></p>
+        <p class="contact-note">Based in Ahmedabad, India. I post shorter notes between long-form pieces on <a href="https://x.com/RitikkAgarwalll" target="_blank" rel="noopener">X</a>.</p>
+      </div>
+    </section>
   </main>
-
-  <footer class="site-footer">
-    <div>&copy; 2026 Ritik Agarwal · Independent Security Researcher</div>
-    <div>
-      <a href="index.html">Home</a> · 
-      <a href="portfolio.html">Audits</a> · 
-      <a href="timeline.html">Timeline</a> · 
-      <a href="blog.html">Writing</a> · 
-      <a href="bookshelf.html">Bookshelf</a> · 
-      <a href="cv.html">CV</a>
-    </div>
-  </footer>
-
 </div>
 
+<footer class="site-footer">
+  <span class="foot-brand"><img class="pixel" src="assets/img/bug.svg" alt="">© 2026 Ritik Agarwal · built on paper &amp; ink</span>
+  <nav aria-label="Footer">
+    <a href="about.html">about</a>
+    <a href="blog.html">writing</a>
+    <a href="portfolio.html">audits</a>
+    <a href="bookshelf.html">bookshelf</a>
+    <a href="timeline.html">timeline</a>
+    <a href="cv.html">cv</a>
+    <a href="mailto:ritikagarwal570@gmail.com">email</a>
+    <a href="feed.xml">rss</a>
+  </nav>
+</footer>
+
+<script src="assets/palette.js"></script>
+<script src="assets/theme.js"></script>
+<script>
+(function () {
+  var btn = document.querySelector('.contact-copy');
+  if (!btn) return;
+  function toast() {
+    var t = document.createElement('div');
+    t.className = 'copy-toast';
+    t.textContent = 'email copied \u2713';
+    document.body.appendChild(t);
+    window.requestAnimationFrame(function () { t.classList.add('is-visible'); });
+    window.setTimeout(function () {
+      t.classList.remove('is-visible');
+      window.setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 320);
+    }, 1700);
+  }
+  function fallback(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast(); } catch (e) {}
+    ta.parentNode.removeChild(ta);
+  }
+  btn.addEventListener('click', function () {
+    var email = btn.getAttribute('data-copy');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(toast).catch(function () { fallback(email); });
+    } else { fallback(email); }
+  });
+})();
+</script>
 </body>
 </html>
