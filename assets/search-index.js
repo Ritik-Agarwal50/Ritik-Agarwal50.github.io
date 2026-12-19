@@ -140,6 +140,13 @@ window.SITE_SEARCH = [
     "tags": "essay ai safety read  ai-safety ai-deployment ai-governance"
   },
   {
+    "title": "High-level hopes for AI alignment",
+    "url": "bookshelf/high-level-hopes-for-ai-alignment.html",
+    "kind": "note",
+    "description": "Lays out the main technical hopes for aligning transformative AI without pretending the problem is solved: digital neuroscience (reading or editing a model's internal “aims”), keeping systems intentionally limited or myopic, and AI checks and balances where models audit and critique each other. Karnofsky's honest verdict is that we don't yet know whether these hopes net out against the risks — only that cautious deployment looks much better than a reckless race.",
+    "tags": "essay ai safety read  ai-safety alignment ai-governance"
+  },
+  {
     "title": "Kuru Protocol — Denial of Service via Dust Liquidity Provisioning",
     "url": "portfolio.html?audit=kuru#finding-1",
     "kind": "finding",

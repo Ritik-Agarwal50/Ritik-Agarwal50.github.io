@@ -211,5 +211,32 @@
     "source_label": "read the original",
     "external": true,
     "one_cent": "I also really think AI development needs to be controlled — it won't take much for things to spiral out and start causing real harm to human life. AI firms need to take real AI safety action themselves, too."
+  },
+  {
+    "slug": "high-level-hopes-for-ai-alignment",
+    "title": "High-level hopes for AI alignment",
+    "author": "Holden Karnofsky",
+    "year": "2022",
+    "kind": "essay",
+    "badge": "",
+    "category": {
+      "slug": "ai-safety",
+      "label": "ai safety"
+    },
+    "tags": [
+      "ai-safety",
+      "alignment",
+      "ai-governance"
+    ],
+    "tldr": "Lays out the main technical hopes for aligning transformative AI without pretending the problem is solved: digital neuroscience (reading or editing a model's internal “aims”), keeping systems intentionally limited or myopic, and AI checks and balances where models audit and critique each other. Karnofsky's honest verdict is that we don't yet know whether these hopes net out against the risks — only that cautious deployment looks much better than a reckless race.",
+    "one_cent": "Honestly, I don't know what to say here — the problem is so big that the best I can do is keep reading and follow the people actually working on it. :)",
+    "notes": [],
+    "reading_time": 23,
+    "status": "read",
+    "date_added": "2026-12-19",
+    "favorite": false,
+    "source_url": "https://www.cold-takes.com/high-level-hopes-for-ai-alignment/",
+    "source_label": "read the original",
+    "external": true
   }
 ]
