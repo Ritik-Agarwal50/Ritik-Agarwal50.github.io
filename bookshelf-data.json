@@ -183,5 +183,32 @@
     "source_url": "https://www.rfc-editor.org/rfc/rfc9420.html",
     "source_label": "read the original",
     "external": true
+  },
+  {
+    "slug": "ai-deployment-problem",
+    "title": "Racing through a minefield: the AI deployment problem",
+    "author": "Holden Karnofsky",
+    "year": "2022",
+    "kind": "essay",
+    "badge": "",
+    "category": {
+      "slug": "ai-safety",
+      "label": "ai safety"
+    },
+    "tags": [
+      "ai-safety",
+      "ai-deployment",
+      "ai-governance"
+    ],
+    "tldr": "Frames the AI deployment problem as “racing through a minefield”: slow down too much and less-cautious actors may build dangerous AI first, but rush ahead without alignment, evaluation, monitoring and security and one misstep can be catastrophic. AI safety has to keep pace with how fast AI is being deployed.",
+    "notes": [],
+    "reading_time": 16,
+    "status": "read",
+    "date_added": "2026-12-19",
+    "rating": 3,
+    "favorite": false,
+    "source_url": "https://www.cold-takes.com/racing-through-a-minefield-the-ai-deployment-problem/",
+    "source_label": "read the original",
+    "external": true
   }
 ]

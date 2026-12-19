@@ -280,6 +280,7 @@ def list_page(entries, by_slug):
         "research-craft": "c-rose",
         "life-craft": "c-amber",
         "protocols": "c-sky",
+        "ai-safety": "c-rose",
     }
     fallback = ["c-sky", "c-sage", "c-plum", "c-rose", "c-amber"]
 

@@ -133,6 +133,13 @@ window.SITE_SEARCH = [
     "tags": "paper protocols & standards currently reading  mls messaging cryptography e2ee"
   },
   {
+    "title": "Racing through a minefield: the AI deployment problem",
+    "url": "bookshelf/ai-deployment-problem.html",
+    "kind": "note",
+    "description": "Frames the AI deployment problem as “racing through a minefield”: slow down too much and less-cautious actors may build dangerous AI first, but rush ahead without alignment, evaluation, monitoring and security and one misstep can be catastrophic. AI safety has to keep pace with how fast AI is being deployed.",
+    "tags": "essay ai safety read  ai-safety ai-deployment ai-governance"
+  },
+  {
     "title": "Kuru Protocol — Denial of Service via Dust Liquidity Provisioning",
     "url": "portfolio.html?audit=kuru#finding-1",
     "kind": "finding",
