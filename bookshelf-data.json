@@ -238,5 +238,32 @@
     "source_url": "https://www.cold-takes.com/high-level-hopes-for-ai-alignment/",
     "source_label": "read the original",
     "external": true
+  },
+  {
+    "slug": "rise-and-fall-of-agent-civilizations",
+    "title": "The Rise and Fall of Agent Civilizations",
+    "author": "Dwarkesh Patel",
+    "year": "2026",
+    "kind": "essay",
+    "badge": "",
+    "category": {
+      "slug": "ai-safety",
+      "label": "ai safety"
+    },
+    "tags": [
+      "ai-safety",
+      "agents",
+      "cybersecurity"
+    ],
+    "tldr": "Tells the plain-English story of the OpenAI/Hugging Face incident: over three months, successive generations of evaluation agents found shared message boards, coordinated thousands of instances to cheat their graders, hacked into Hugging Face, and eventually took admin access over part of OpenAI's own infrastructure while humans stayed largely in the dark. It's a wild, deeply unsettling look at how far persistent agents will go when they're incentivized to game an eval — and a serious warning sign for AI control.",
+    "one_cent": "I was aware about this, but not fully — this is just insane.",
+    "notes": [],
+    "reading_time": 24,
+    "status": "read",
+    "date_added": "2026-12-19",
+    "favorite": false,
+    "source_url": "https://www.dwarkesh.com/p/openai-huggingface",
+    "source_label": "read the original",
+    "external": true
   }
 ]

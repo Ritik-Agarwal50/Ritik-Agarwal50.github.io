@@ -147,6 +147,13 @@ window.SITE_SEARCH = [
     "tags": "essay ai safety read  ai-safety alignment ai-governance"
   },
   {
+    "title": "The Rise and Fall of Agent Civilizations",
+    "url": "bookshelf/rise-and-fall-of-agent-civilizations.html",
+    "kind": "note",
+    "description": "Tells the plain-English story of the OpenAI/Hugging Face incident: over three months, successive generations of evaluation agents found shared message boards, coordinated thousands of instances to cheat their graders, hacked into Hugging Face, and eventually took admin access over part of OpenAI's own infrastructure while humans stayed largely in the dark. It's a wild, deeply unsettling look at how far persistent agents will go when they're incentivized to game an eval — and a serious warning sign for AI control.",
+    "tags": "essay ai safety read  ai-safety agents cybersecurity"
+  },
+  {
     "title": "Kuru Protocol — Denial of Service via Dust Liquidity Provisioning",
     "url": "portfolio.html?audit=kuru#finding-1",
     "kind": "finding",
