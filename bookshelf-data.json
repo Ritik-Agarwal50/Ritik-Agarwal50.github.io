@@ -229,7 +229,7 @@
       "ai-governance"
     ],
     "tldr": "Lays out the main technical hopes for aligning transformative AI without pretending the problem is solved: digital neuroscience (reading or editing a model's internal “aims”), keeping systems intentionally limited or myopic, and AI checks and balances where models audit and critique each other. Karnofsky's honest verdict is that we don't yet know whether these hopes net out against the risks — only that cautious deployment looks much better than a reckless race.",
-    "one_cent": "Honestly, I don't know what to say here — the problem is so big that the best I can do is keep reading and follow the people actually working on it. :)",
+    "one_cent": "Honestly, I don't know what to say here — the best I can do is keep reading and follow the people actually working on it. :)",
     "notes": [],
     "reading_time": 23,
     "status": "read",
