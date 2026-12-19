@@ -291,5 +291,32 @@
     "source_url": "https://bluedot.org/courses/agi-strategy/2/3",
     "source_label": "open the course",
     "external": true
+  },
+  {
+    "slug": "case-for-agi-by-2030",
+    "title": "The case for AGI by 2030",
+    "author": "Benjamin Todd",
+    "year": "2026",
+    "kind": "essay",
+    "badge": "",
+    "category": {
+      "slug": "ai-safety",
+      "label": "ai safety"
+    },
+    "tags": [
+      "ai-safety",
+      "agi-timelines",
+      "forecasting"
+    ],
+    "tldr": "80,000 Hours' evidence-led case that AGI could arrive by 2030: four drivers — bigger pretrained models, RL reasoning, longer test-time thinking, and agent scaffolding — are still scaling fast, and AI time horizons on coding, math and cyber tasks have been doubling every four months. It also lays out the strongest counterarguments (plateaus in ill-defined real-world work, data and compute bottlenecks) and argues the next few years are decisive, because exponential investment and research effort may hit limits around 2030 — either AGI arrives or progress slows markedly.",
+    "one_cent": "This genuinely opened my mind about AI and a lot of other things — a really refreshing, big-picture way to think about where all of this could be heading.",
+    "notes": [],
+    "reading_time": 60,
+    "status": "read",
+    "date_added": "2026-12-19",
+    "favorite": false,
+    "source_url": "https://80000hours.org/ai/guide/when-will-agi-arrive/",
+    "source_label": "read the original",
+    "external": true
   }
 ]

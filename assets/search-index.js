@@ -161,6 +161,13 @@ window.SITE_SEARCH = [
     "tags": "course ai safety read favorite ai-safety agi-strategy"
   },
   {
+    "title": "The case for AGI by 2030",
+    "url": "bookshelf/case-for-agi-by-2030.html",
+    "kind": "note",
+    "description": "80,000 Hours' evidence-led case that AGI could arrive by 2030: four drivers — bigger pretrained models, RL reasoning, longer test-time thinking, and agent scaffolding — are still scaling fast, and AI time horizons on coding, math and cyber tasks have been doubling every four months. It also lays out the strongest counterarguments (plateaus in ill-defined real-world work, data and compute bottlenecks) and argues the next few years are decisive, because exponential investment and research effort may hit limits around 2030 — either AGI arrives or progress slows markedly.",
+    "tags": "essay ai safety read  ai-safety agi-timelines forecasting"
+  },
+  {
     "title": "Kuru Protocol — Denial of Service via Dust Liquidity Provisioning",
     "url": "portfolio.html?audit=kuru#finding-1",
     "kind": "finding",
