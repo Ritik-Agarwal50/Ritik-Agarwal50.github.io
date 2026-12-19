@@ -12,7 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "bookshelf-data.json")
 OUT_DIR = os.path.join(ROOT, "bookshelf")
 
-KIND_LABEL = {"paper": "paper", "book": "book", "essay": "essay"}
+KIND_LABEL = {"paper": "paper", "book": "book", "essay": "essay", "course": "course"}
 BADGE_CLASS = {
     "essential": "badge-essential",
     "must-read": "badge-must",
@@ -41,7 +41,13 @@ def badge_html(e):
 
 def kind_pill(e):
     k = e.get("kind", "essay")
-    return f'<span class="pill {k}">{KIND_LABEL.get(k, k)}</span>'
+    cls = {"paper": "paper", "book": "book", "essay": "essay", "course": "c-sage"}.get(k, k)
+    return f'<span class="pill {cls}">{KIND_LABEL.get(k, k)}</span>'
+
+
+def status_pill_html(e):
+    label = {"reading": "reading now", "in progress": "in progress"}.get(e.get("status", ""), "")
+    return f'<span class="pill c-amber">{label}</span>' if label else ""
 
 
 CLOCK_ICON = ('<svg class="rt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
@@ -111,7 +117,7 @@ def note_content_html(e, by_slug, prefix="", show_back=True):
 
     kind_pill_html = kind_pill(e)
     badge = badge_html(e)
-    reading_html = '<span class="pill c-amber">reading now</span>' if e.get("status") == "reading" else ""
+    reading_html = status_pill_html(e)
     marks = "\n      ".join([x for x in [reading_html, rating_html(e), favorite_html(e)] if x])
 
     tags_html = "\n        ".join(
@@ -304,8 +310,9 @@ def list_page(entries, by_slug):
         year = str(e.get("year") or "")
         author = e.get("author") or ""
         pills = [f'<a class="pill {cat_color(cat["slug"])}" href="bookshelf.html?c={html.escape(cat["slug"], quote=True)}">{html.escape(cat["label"])}</a>']
-        if e.get("status") == "reading":
-            pills.append('<span class="pill c-amber">reading now</span>')
+        sp = status_pill_html(e)
+        if sp:
+            pills.append(sp)
         for t in e.get("tags", [])[:3]:
             pills.append(f'<a class="pill ghost" href="bookshelf.html?q={html.escape(t, quote=True)}">#{html.escape(t)}</a>')
         for mark in (rating_html(e), favorite_html(e)):
@@ -382,7 +389,7 @@ def list_page(entries, by_slug):
     for e in entries:
         k = e.get("kind", "essay")
         kind_counts[k] = kind_counts.get(k, 0) + 1
-    for k, w in (("paper", "paper"), ("book", "book"), ("essay", "essay")):
+    for k, w in (("paper", "paper"), ("book", "book"), ("essay", "essay"), ("course", "course")):
         if kind_counts.get(k, 0):
             stat_bits.append(plural(kind_counts[k], w))
     stats_html = ' <span class="dot">⋅</span> '.join(stat_bits)

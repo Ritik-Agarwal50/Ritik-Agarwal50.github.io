@@ -154,6 +154,13 @@ window.SITE_SEARCH = [
     "tags": "essay ai safety read  ai-safety agents cybersecurity"
   },
   {
+    "title": "AGI Strategy",
+    "url": "bookshelf/agi-strategy.html",
+    "kind": "note",
+    "description": "BlueDot Impact's AGI Strategy course: a structured tour of the race to AGI, the drivers of AI progress — compute, algorithms, automation and recursive self-improvement — the pathways to harm, and the strategies that could steer the transition well. This unit zooms in on how progress could accelerate from here: intelligence explosions, feedback loops, and what actually constrains them.",
+    "tags": "course ai safety read favorite ai-safety agi-strategy"
+  },
+  {
     "title": "Kuru Protocol — Denial of Service via Dust Liquidity Provisioning",
     "url": "portfolio.html?audit=kuru#finding-1",
     "kind": "finding",

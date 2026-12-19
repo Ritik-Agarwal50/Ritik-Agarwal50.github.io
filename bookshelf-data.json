@@ -265,5 +265,31 @@
     "source_url": "https://www.dwarkesh.com/p/openai-huggingface",
     "source_label": "read the original",
     "external": true
+  },
+  {
+    "slug": "agi-strategy",
+    "title": "AGI Strategy",
+    "author": "BlueDot Impact",
+    "year": "2026",
+    "kind": "course",
+    "badge": "",
+    "category": {
+      "slug": "ai-safety",
+      "label": "ai safety"
+    },
+    "tags": [
+      "ai-safety",
+      "agi-strategy"
+    ],
+    "tldr": "BlueDot Impact's AGI Strategy course: a structured tour of the race to AGI, the drivers of AI progress — compute, algorithms, automation and recursive self-improvement — the pathways to harm, and the strategies that could steer the transition well. This unit zooms in on how progress could accelerate from here: intelligence explosions, feedback loops, and what actually constrains them.",
+    "one_cent": "Recommended — worth doing if you're thinking seriously about AI safety and AGI strategy.",
+    "notes": [],
+    "status": "in progress",
+    "date_added": "2026-12-19",
+    "rating": 5,
+    "favorite": true,
+    "source_url": "https://bluedot.org/courses/agi-strategy/2/3",
+    "source_label": "open the course",
+    "external": true
   }
 ]
