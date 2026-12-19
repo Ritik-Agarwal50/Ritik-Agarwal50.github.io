@@ -168,6 +168,13 @@ window.SITE_SEARCH = [
     "tags": "essay ai safety read  ai-safety agi-timelines forecasting"
   },
   {
+    "title": "AI 2027",
+    "url": "bookshelf/ai-2027.html",
+    "kind": "note",
+    "description": "A month-by-month forecast from the AI Futures Project imagining how AI agents could automate AI research, trigger a rapid intelligence explosion, and bring superintelligence by 2027 — with human oversight struggling to keep up.",
+    "tags": "essay ai safety read  ai-safety forecasting scenarios"
+  },
+  {
     "title": "Kuru Protocol — Denial of Service via Dust Liquidity Provisioning",
     "url": "portfolio.html?audit=kuru#finding-1",
     "kind": "finding",

@@ -318,5 +318,32 @@
     "source_url": "https://80000hours.org/ai/guide/when-will-agi-arrive/",
     "source_label": "read the original",
     "external": true
+  },
+  {
+    "slug": "ai-2027",
+    "title": "AI 2027",
+    "author": "Daniel Kokotajlo, Scott Alexander, Thomas Larsen, Eli Lifland, Romeo Dean",
+    "year": "2025",
+    "kind": "essay",
+    "badge": "",
+    "category": {
+      "slug": "ai-safety",
+      "label": "ai safety"
+    },
+    "tags": [
+      "ai-safety",
+      "forecasting",
+      "scenarios"
+    ],
+    "tldr": "A month-by-month forecast from the AI Futures Project imagining how AI agents could automate AI research, trigger a rapid intelligence explosion, and bring superintelligence by 2027 — with human oversight struggling to keep up.",
+    "one_cent": "I just read this and I don't know what to say.",
+    "notes": [],
+    "reading_time": 35,
+    "status": "read",
+    "date_added": "2026-12-20",
+    "favorite": false,
+    "source_url": "https://ai-2027.com/",
+    "source_label": "read the original",
+    "external": true
   }
 ]
