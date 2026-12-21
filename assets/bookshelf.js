@@ -58,6 +58,9 @@
     if (!list) return;
     var factor = direction === 'oldest' ? 1 : -1;
     rows.sort(function (a, b) {
+      var pa = a.getAttribute('data-pinned') === '1' ? 1 : 0;
+      var pb = b.getAttribute('data-pinned') === '1' ? 1 : 0;
+      if (pa !== pb) return pb - pa;
       var ta = parseInt(a.getAttribute('data-time') || '0', 10);
       var tb = parseInt(b.getAttribute('data-time') || '0', 10);
       if (ta === tb) return 0;

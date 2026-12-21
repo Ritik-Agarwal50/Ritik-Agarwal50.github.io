@@ -121,16 +121,19 @@
     "tags": [
       "luck",
       "serendipity",
-      "tech"
+      "tech",
+      "personal-essay"
     ],
     "tldr": "A personal essay on luck as a form of agency: the small accidents — a schedule change, a cold DM, posting work in public — that compound into careers, and why the point is to stay in the game long enough for the right kind of luck to find you.",
     "notes": [],
     "reading_time": 12,
-    "status": "reading",
+    "status": "read",
     "date_added": "2026-12-17",
     "source_url": "https://tinabmai.com/writing/chaos-theory",
     "source_label": "read the original",
-    "external": true
+    "external": true,
+    "pinned": true,
+    "one_cent": "Read it fully — you won't regret it."
   },
   {
     "slug": "sanskrit-token-efficiency",

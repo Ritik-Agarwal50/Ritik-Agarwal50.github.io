@@ -116,6 +116,7 @@ def note_content_html(e, by_slug, prefix="", show_back=True):
         src_url = src_url[3:]
 
     kind_pill_html = kind_pill(e)
+    pin_html = '<span class="pill c-amber" title="Pinned to the top">pinned</span>' if e.get("pinned") else ""
     badge = badge_html(e)
     reading_html = status_pill_html(e)
     marks = "\n      ".join([x for x in [reading_html, rating_html(e), favorite_html(e)] if x])
@@ -176,6 +177,7 @@ def note_content_html(e, by_slug, prefix="", show_back=True):
     return f'''<header class="note-head">
     {back_html}<div class="note-kind-row">
       {kind_pill_html}
+      {pin_html}
       {badge}
       {marks}
     </div>
@@ -301,7 +303,7 @@ def list_page(entries, by_slug):
         except (TypeError, ValueError):
             return 0
 
-    ordered = sorted(entries, key=year_of, reverse=True)
+    ordered = sorted(entries, key=lambda e: (0 if e.get("pinned") else 1, -year_of(e)))
 
     rows = []
     for e in ordered:
@@ -310,6 +312,8 @@ def list_page(entries, by_slug):
         year = str(e.get("year") or "")
         author = e.get("author") or ""
         pills = [f'<a class="pill {cat_color(cat["slug"])}" href="bookshelf.html?c={html.escape(cat["slug"], quote=True)}">{html.escape(cat["label"])}</a>']
+        if e.get("pinned"):
+            pills.append('<span class="pill c-amber" title="Pinned to the top">pinned</span>')
         sp = status_pill_html(e)
         if sp:
             pills.append(sp)
@@ -327,6 +331,7 @@ def list_page(entries, by_slug):
         )
         kw_attr = html.escape(kw, quote=True)
         fav_attr = "1" if e.get("favorite") else "0"
+        pin_attr = "1" if e.get("pinned") else "0"
         slug = e["slug"]
         byline_parts = []
         if author:
@@ -337,7 +342,7 @@ def list_page(entries, by_slug):
         if rt_html:
             byline_parts.append(rt_html)
         byline_html = ' <span class="sep">·</span> '.join(byline_parts)
-        rows.append(f'''        <div class="lib-row" data-kind="{kind}" data-category="{html.escape(cat["slug"], quote=True)}" data-favorite="{fav_attr}" data-time="{year_of(e)}" data-keywords="{kw_attr}">
+        rows.append(f'''        <div class="lib-row" data-kind="{kind}" data-category="{html.escape(cat["slug"], quote=True)}" data-favorite="{fav_attr}" data-pinned="{pin_attr}" data-time="{year_of(e)}" data-keywords="{kw_attr}">
           <a class="lib-link" data-note="{slug}" href="bookshelf/{slug}.html">
             {FILE_ICON}
             <span class="lib-main">

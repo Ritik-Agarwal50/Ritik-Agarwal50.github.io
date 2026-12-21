@@ -432,6 +432,7 @@ a.pill:hover{filter:brightness(.96);transform:translateY(-1px)}
 .lib-link{display:flex;align-items:baseline;gap:9px;flex:1;min-width:0;padding:2px 0}
 .lib-link svg{width:14px;height:14px;flex-shrink:0;color:var(--faint);position:relative;top:2px;transition:color .2s,transform .2s}
 .lib-title{font-size:13px;line-height:1.5;color:var(--ink-soft);transition:color .2s}
+.lib-row[data-pinned="1"] .lib-link svg{color:var(--accent)}
 .lib-row:hover .lib-title{color:var(--accent)}
 .lib-row:hover .lib-link svg{color:var(--accent);transform:translate(1px,-1px)}
 .lib-pills{display:flex;flex-wrap:wrap;gap:5px;align-items:center;justify-content:flex-end;padding-top:2px;flex-shrink:0;max-width:52%}
