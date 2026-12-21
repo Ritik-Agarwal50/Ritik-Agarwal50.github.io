@@ -116,7 +116,7 @@ window.SITE_SEARCH = [
     "url": "bookshelf/chaos-theory.html",
     "kind": "note",
     "description": "A personal essay on luck as a form of agency: the small accidents — a schedule change, a cold DM, posting work in public — that compound into careers, and why the point is to stay in the game long enough for the right kind of luck to find you.",
-    "tags": "essay life & craft read  luck serendipity tech personal-essay"
+    "tags": "essay life & craft read  fictional luck"
   },
   {
     "title": "Is Sanskrit the most token-efficient language? A quantitative study using GPT, Gemini, and SentencePiece",
