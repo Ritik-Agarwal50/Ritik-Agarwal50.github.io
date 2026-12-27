@@ -149,6 +149,16 @@ def note_content_html(e, by_slug, prefix="", show_back=True):
     else:
         cent_section = ""
 
+    tldr = (e.get("tldr") or "").strip()
+    if tldr:
+        tldr_section = f'''
+      <section class="note-section">
+        <div class="note-k">tl;dr</div>
+        <p class="note-tldr">{tldr}</p>
+      </section>'''
+    else:
+        tldr_section = ""
+
     notes = [n for n in e.get("notes", []) if n and n.strip()]
     if notes:
         notes_html = "\n".join(f"          <p>{n}</p>" for n in notes)
@@ -193,11 +203,7 @@ def note_content_html(e, by_slug, prefix="", show_back=True):
     </div>
   </header>
 
-  <div class="note-body">
-      <section class="note-section">
-        <div class="note-k">tl;dr</div>
-        <p class="note-tldr">{e.get("tldr", "")}</p>
-      </section>
+  <div class="note-body">{tldr_section}
 {cent_section}
       <section class="note-section">
         <div class="note-k">notes</div>
@@ -210,7 +216,10 @@ def note_content_html(e, by_slug, prefix="", show_back=True):
 
 def note_page(e, by_slug):
     title = html.escape(e["title"])
-    desc = html.escape(strip_tags(e.get("tldr", "")), quote=True)
+    desc_raw = strip_tags(e.get("tldr", "")).strip()
+    if not desc_raw:
+        desc_raw = f'A bookshelf note on {e["title"]}' + (f' by {e["author"]}.' if e.get("author") else '.')
+    desc = html.escape(desc_raw, quote=True)
     content = note_content_html(e, by_slug, "../", True)
     return f'''<!DOCTYPE html>
 <html lang="en">

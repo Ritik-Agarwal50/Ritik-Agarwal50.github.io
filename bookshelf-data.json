@@ -346,5 +346,31 @@
     "source_url": "https://ai-2027.com/",
     "source_label": "read the original",
     "external": true
+  },
+  {
+    "slug": "extreme-power-concentration",
+    "title": "Extreme power concentration",
+    "author": "Rose Hadshar",
+    "year": "2025",
+    "kind": "essay",
+    "badge": "",
+    "category": {
+      "slug": "ai-safety",
+      "label": "ai safety"
+    },
+    "tags": [
+      "ai-safety",
+      "ai-governance"
+    ],
+    "tldr": "",
+    "one_cent": "Pretty interesting takes.",
+    "notes": [],
+    "reading_time": 38,
+    "status": "read",
+    "date_added": "2026-12-27",
+    "favorite": false,
+    "source_url": "https://80000hours.org/problem-profiles/extreme-power-concentration/",
+    "source_label": "read the original",
+    "external": true
   }
 ]

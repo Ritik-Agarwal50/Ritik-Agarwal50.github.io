@@ -175,6 +175,13 @@ window.SITE_SEARCH = [
     "tags": "essay ai safety read  ai-safety forecasting scenarios"
   },
   {
+    "title": "Extreme power concentration",
+    "url": "bookshelf/extreme-power-concentration.html",
+    "kind": "note",
+    "description": "",
+    "tags": "essay ai safety read  ai-safety ai-governance"
+  },
+  {
     "title": "Kuru Protocol — Denial of Service via Dust Liquidity Provisioning",
     "url": "portfolio.html?audit=kuru#finding-1",
     "kind": "finding",
